@@ -23,6 +23,78 @@
       ]
     },
     {
+      "tab": "Help",
+      "groups": [
+        {
+          "group": "Getting started",
+          "icon": "rocket",
+          "pages": [
+            "help/overview",
+            "quickstart",
+            "introduction"
+          ]
+        },
+        {
+          "group": "Account & sign-in",
+          "icon": "key-round",
+          "pages": [
+            "help/reset-password",
+            "help/sign-in",
+            "help/two-factor-auth"
+          ]
+        },
+        {
+          "group": "Workspaces & collaboration",
+          "icon": "users",
+          "pages": [
+            "help/accept-invite",
+            "help/switch-workspace",
+            "help/sharing-access"
+          ]
+        },
+        {
+          "group": "Content & data",
+          "icon": "files",
+          "pages": [
+            "help/restore-document",
+            "help/archive-list-records",
+            "help/list-csv"
+          ]
+        },
+        {
+          "group": "Admin & billing",
+          "icon": "settings",
+          "pages": [
+            {
+              "group": "Manage your workspace",
+              "pages": [
+                "workspace-setup",
+                "admin/roles-and-permissions",
+                "admin/two-factor-auth",
+                "admin/ai-model-policies",
+                "admin/budget-controls"
+              ]
+            },
+            {
+              "group": "Plans & billing",
+              "pages": [
+                "billing/plans",
+                "billing/ai-credits",
+                "billing/faq"
+              ]
+            }
+          ]
+        },
+        {
+          "group": "Support",
+          "icon": "life-buoy",
+          "pages": [
+            "help/contact-support"
+          ]
+        }
+      ]
+    },
+    {
       "tab": "Mobile",
       "pages": [
         "mobile/overview",
@@ -57,40 +129,6 @@
       "pages": [
         "transformation/overview",
         "transformation/pipelines"
-      ]
-    },
-    {
-      "tab": "Documentation",
-      "groups": [
-        {
-          "group": "Get Started",
-          "icon": "rocket",
-          "expanded": true,
-          "pages": [
-            "introduction",
-            "quickstart",
-            "workspace-setup"
-          ]
-        },
-        {
-          "group": "Security & Admin",
-          "icon": "shield",
-          "pages": [
-            "admin/roles-and-permissions",
-            "admin/budget-controls",
-            "admin/ai-model-policies",
-            "admin/two-factor-auth"
-          ]
-        },
-        {
-          "group": "Plans & Billing",
-          "icon": "credit-card",
-          "pages": [
-            "billing/plans",
-            "billing/ai-credits",
-            "billing/faq"
-          ]
-        }
       ]
     },
     {
