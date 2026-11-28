@@ -1,0 +1,36 @@
+---
+title: "Connect an email account"
+sidebarTitle: "Connect a mailbox"
+description: "Connect Gmail, Outlook or a custom SMTP and IMAP mailbox to Pharen and choose a default account."
+---
+
+Connect your email account to read and send mail in Pharen. Use **Settings → Integrations → Mail accounts** to review the connected accounts and their sync status.
+
+## Add a mailbox
+
+<Steps>
+  <Step title="Open the account picker">
+    Under **Mail accounts**, choose **Connect account** and select your provider.
+  </Step>
+  <Step title="Authorize the connection">
+    For **Google (Gmail)** or **Outlook (Microsoft)**, sign in to the intended account in the provider window and review and approve the requested permissions. For **Custom SMTP / IMAP**, enter the email address and the credentials and server settings supplied by your provider. SMTP sends mail and IMAP receives mail.
+  </Step>
+  <Step title="Open Mail">
+    Check that the account appears in settings. Then open **Mail** in the sidebar, choose the account and check its Inbox. The first sync can take time.
+  </Step>
+</Steps>
+
+## Change the default or remove a mailbox
+
+When several accounts are connected, select **Set default** on the mailbox you normally use. Before sending, still check the sender in the composer.
+
+Use **Remove mailbox** on the account you want to disconnect and confirm the action. Synced messages from that account stop appearing in Pharen. Open the provider’s own mail app to check messages there.
+
+<CardGroup cols={2}>
+  <Card title="Use your inbox" icon="envelope" href="/mail/inbox">
+    Switch accounts, find messages, and send a reply.
+  </Card>
+  <Card title="Fix connection and sync issues" icon="circle-question" href="/mail/troubleshoot">
+    Check a missing account, delayed sync, or a send error.
+  </Card>
+</CardGroup>

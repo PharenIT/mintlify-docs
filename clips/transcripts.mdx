@@ -1,0 +1,42 @@
+---
+title: "Use transcripts and AI summaries"
+sidebarTitle: "Transcripts and summaries"
+description: "Transcribe a clip, import WebVTT, and turn a transcript into notes, decisions, and follow-up tasks."
+---
+
+A transcript makes spoken content searchable. Start from an audio or video clip, or import a WebVTT transcript from a meeting you recorded elsewhere.
+
+## Transcribe a clip
+
+<Steps>
+  <Step title="Open a playable clip">
+    Go to **Clips** and open the recording or imported video. Wait for media processing to finish and check that it contains audible speech.
+  </Step>
+  <Step title="Start transcription">
+    Open **Transcript** and choose **Transcribe**. This action requires edit access and transcription to be available. The status updates while Pharen processes the audio.
+  </Step>
+  <Step title="Read and check the text">
+    Search the transcript for a passage or use **Copy transcript**. Check names, decisions, and quoted text against the recording before reusing them.
+  </Step>
+</Steps>
+
+If Pharen reports that it found no audio or speech, check the original recording or use a version with audible speech. If the transcription service is unavailable, try again later. If the clip can be edited and transcription is available, use the retry action when it is shown.
+
+## Import a transcript
+
+In **Clips**, select **Import transcript**. Choose a `.vtt` file or paste the contents of a WebVTT transcript, enter a title, and select **Save transcript**. The import accepts up to 512 KB, 1,000 passages, and two hours. Pharen saves the transcript as a private clip. Imported names come from the file and are shown as transcript labels. The imported clip contains the transcript and has no linked recording.
+
+## Create a summary
+
+Once the transcript is ready, open **AI summary** and choose **Create summary**. This sends the transcript to your workspace’s AI model or your connected AI subscription. The result is visible to everyone with clip access. Use the transcript to verify the notes, decisions and follow-up tasks before sharing them.
+
+For recorded Pharen meetings, open **Clips → Settings** to choose between **Ask me each time** and **Transcribe automatically**. Check the configured option before recording if you need to decide when AI processing starts.
+
+<CardGroup cols={2}>
+  <Card title="Record or import a clip" icon="video" href="/clips/overview">
+    Create the recording or upload a video that contains the speech.
+  </Card>
+  <Card title="Review clip access" icon="share-nodes" href="/clips/sharing">
+    Check who can see the clip and its summary.
+  </Card>
+</CardGroup>

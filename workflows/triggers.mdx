@@ -1,9 +1,31 @@
 ---
-title: "Configure workflow triggers in Pharen Hub"
+title: "Configure workflow triggers"
 sidebarTitle: "Triggers"
-description: "Set up event, schedule, and webhook triggers that start Pharen Hub workflows when records change, time passes, or external systems send data."
+description: "Choose how a workflow starts and check events, connections, and schedules."
 ---
 
-<Note>
-  Placeholder — content coming soon.
-</Note>
+A trigger determines when a workflow starts and what data the first step receives. Open the editor and choose **Select Trigger** to see the available triggers.
+
+| When to start the workflow | Trigger | What to check |
+| --- | --- | --- |
+| You start it by hand. | **Manual Trigger** | Starting values and permission to run the workflow. |
+| A record is created, updated, or deleted. | **List Trigger** | List, event type, and watched fields for updates. |
+| The workflow should run on a schedule. | Schedule trigger | Interval or schedule, time zone, and any start or end date. |
+| An external service sends an event to the workflow. | **Webhook Trigger** | Configured method and protection for the incoming request. |
+| A connected app reports an event. | Provider trigger | Connection, account, and filters for that trigger. |
+
+## Test a list trigger
+
+<Steps>
+  <Step title="Choose the list and event">
+    Select **List Trigger** and the “Support requests” test list. Set the event to **Item Created** so new records start the test.
+  </Step>
+  <Step title="Publish and generate the event">
+    Connect an [action](/workflows/actions), review the settings, and set the workflow to **Live**. Then add a “Demo access” record to the test list.
+  </Step>
+  <Step title="Check the run">
+    Open [**Runs**](/workflows/runs) and find the run for the new record. Check that the trigger output contains the event you expected.
+  </Step>
+</Steps>
+
+If a provider trigger is missing or you get an error when publishing, check the [integration](/integrations/overview) and the connected account's permissions. To start an agent when email arrives, follow the [agent automation guide](/agents/automations-and-runs) and select a connected mailbox in Pharen Mail.

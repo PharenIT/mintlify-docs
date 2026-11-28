@@ -1,11 +1,31 @@
 ---
-title: "Workflow-Trigger in Pharen Hub einrichten"
+title: "Workflow-Trigger einrichten"
 sidebarTitle: "Trigger"
-description: "Richte Ereignis-, Zeitplan- und Webhook-Trigger ein, die Pharen Hub Workflows starten, wenn Datensätze sich ändern, Zeit vergeht oder Daten eintreffen."
+description: "Wähle aus, wie ein Workflow startet, und prüfe Ereignisse, Verbindungen und Zeitpläne."
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Der Trigger legt fest, wann der Ablauf startet und welche Daten der erste Schritt bekommt. Öffne den Editor und wähle **Trigger auswählen**, um die verfügbaren Auslöser zu sehen.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/workflows/triggers).
-</Note>
+| Wenn der Ablauf starten soll | Passender Trigger | Was du prüfst |
+| --- | --- | --- |
+| Du startest ihn von Hand. | **Manueller Trigger** | Startwerte und Recht zur Ausführung. |
+| Ein Eintrag wird erstellt, geändert oder gelöscht. | **Listen-Trigger** | Liste, Ereignistyp und bei Änderungen die beobachteten Felder. |
+| Der Ablauf soll regelmäßig starten. | Zeitplan-Trigger | Intervall oder Zeitplan, Zeitzone und gegebenenfalls Start- und Enddatum. |
+| Ein externer Dienst sendet ein Ereignis an den Workflow. | **Webhook-Trigger** | Konfigurierte Methode und die für den Aufruf vorgesehene Absicherung. |
+| Eine verbundene App meldet ein Ereignis. | Trigger des Anbieters | Verbindung, Konto und Filter im konkreten Trigger. |
+
+## Einen Listen-Trigger testen
+
+<Steps>
+  <Step title="Liste und Ereignis wählen">
+    Wähle **Listen-Trigger** und die Testliste „Support-Anfragen“. Stelle ihn auf **Item Created**, damit nur neue Einträge den Test auslösen.
+  </Step>
+  <Step title="Veröffentlichen und Ereignis auslösen">
+    Verbinde den Trigger mit einer [Aktion](/de/workflows/actions), prüfe die Einstellungen und stelle den Workflow auf **Live**. Lege dann in der Testliste einen Eintrag „Demo-Zugang“ an.
+  </Step>
+  <Step title="Ausführung prüfen">
+    Öffne [**Läufe**](/de/workflows/runs) und suche den Lauf zum neuen Eintrag. Prüfe an der Ausgabe des Triggers, ob das richtige Ereignis angekommen ist.
+  </Step>
+</Steps>
+
+Wenn ein Anbieter-Trigger fehlt oder bei der Veröffentlichung einen Fehler meldet, prüfe die [Integration](/de/integrations/overview) und die Rechte des verbundenen Kontos. Wenn du einen Agenten bei eingehender Mail starten möchtest, folge der [Anleitung für Agenten-Automationen](/de/agents/automations-and-runs) und wähle dort ein verbundenes Pharen-Mail-Postfach.

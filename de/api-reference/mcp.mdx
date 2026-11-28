@@ -1,21 +1,29 @@
 ---
-title: "Pharen per MCP mit Codex verbinden"
+title: "Externe Clients per MCP mit Pharen verbinden"
 sidebarTitle: "Pharen MCP"
-description: "Verbinde Codex und andere MCP-Clients über einen Workspace-API-Schlüssel mit Pharen."
+description: "Verbinde Codex oder einen anderen MCP-Client über einen Workspace-Schlüssel mit gezielten Berechtigungen."
+keywords: ["MCP", "Codex", "Streamable HTTP", "Workspace-Schlüssel"]
 ---
 
-Über den Pharen-MCP-Server können Codex und andere KI-Tools Aktionen in Pharen ausführen. Codex kann ein Dokument lesen und daraus Listeneinträge erstellen, wenn der Schlüssel beide Berechtigungen hat.
+Über den Pharen-MCP-Server kann ein externer Client wie Codex Aktionen in Pharen finden und ausführen. Ein Client mit Lesezugriff auf Listen kann beispielsweise gespeicherte Listen im Workspace anzeigen. Wenn du externe Werkzeuge zu einem Agenten in Pharen Hub hinzufügen möchtest, folge [Wissen und Werkzeuge für Agenten](/de/agents/knowledge-and-tools).
 
 ## Workspace-API-Schlüssel erstellen
 
-1. Öffne in Pharen [Einstellungen → Persönlich → API](https://pharen.app/settings/api) und wähle **Neuer Schlüssel**. Deine Workspace-Rolle muss API-Schlüssel erstellen dürfen.
-2. Wähle als Zielbereich **Ganzer Workspace**. MCP setzt einen Workspace-Schlüssel voraus. Schlüssel für **Ausgewählte Teams** werden abgelehnt.
-3. Wähle die Berechtigungen, die das KI-Tool braucht. Für das Beispiel unten genügt **Lesen** für **Listen** (`lists:read`).
-4. Kopiere den `phk_`-Schlüssel, sobald Pharen ihn anzeigt. MCP nutzt dieselben [Pharen-API-Schlüssel](/de/api-reference/api-keys) wie die REST-API. Das Tool kann Aktionen ausführen, für die sowohl der Schlüssel als auch die Person, die ihn erstellt hat, berechtigt sind.
+<Steps>
+  <Step title="API-Einstellungen öffnen">
+    Öffne in deinem Workspace [**Einstellungen → Persönlich → API**](https://pharen.app/settings/api) und wähle **Neuer Schlüssel**. Deine Workspace-Rolle muss API-Schlüssel erstellen dürfen.
+  </Step>
+  <Step title="Ganzer Workspace als Zielbereich wählen">
+    Pharen MCP setzt **Ganzer Workspace** als Zielbereich voraus. Ein Schlüssel für **Ausgewählte Teams** erhält `403 Forbidden`.
+  </Step>
+  <Step title="Berechtigungen für den Client vergeben">
+    Wähle für den Verbindungstest unten bei **Listen** die Stufe **Lesen** (`lists:read`). Jede Aktion hängt weiterhin von den Scopes des Schlüssels und vom Zugriff der erstellenden Person ab. Kopiere den vollständigen `phk_`-Schlüssel, sobald Pharen ihn anzeigt, und speichere ihn sicher. Siehe [API-Schlüssel](/de/api-reference/api-keys).
+  </Step>
+</Steps>
 
 ## Codex einrichten
 
-Verwende die Codex-CLI in Bash oder Zsh. Führe die folgenden Befehle aus und füge deinen Schlüssel ein, wenn das Terminal danach fragt. Die Eingabe bleibt dabei verdeckt.
+Verwende die Codex-CLI in Bash oder Zsh. Füge den Schlüssel ein, wenn das Terminal danach fragt. Die Eingabe bleibt verdeckt.
 
 ```bash
 printf 'Pharen-API-Schlüssel: '
@@ -29,14 +37,16 @@ codex mcp add pharen --url https://pharen.app/api/mcp \
 codex
 ```
 
-Starte Codex aus dem Terminal, in dem `PHAREN_MCP_TOKEN` gesetzt ist. Für eine andere Pharen-Instanz findest du die Serveradresse in deren API-Einstellungen.
-
-Prüfe die Verbindung mit diesem Leseauftrag.
-
-> Zeig mir bis zu fünf Pharen-Listen, die ich mit diesem Schlüssel lesen kann.
-
-Über `search` findet der Agent verfügbare Aktionen. Über `execute` ruft er sie auf und kann mehrere Aktionen in einem Aufruf verbinden.
+Starte Codex aus dem Terminal, in dem `PHAREN_MCP_TOKEN` gesetzt ist. Für eine andere Pharen-Instanz findest du die **Serveradresse** unter **KI-Apps per MCP verbinden** in deren API-Einstellungen.
 
 ## Andere MCP-Clients verbinden
 
-Füge einen MCP-Server mit dem Transport **Streamable HTTP** hinzu. Nutze `https://pharen.app/api/mcp` als Serveradresse und gib den Workspace-API-Schlüssel als Bearer-Token im Header `Authorization` an.
+Füge einen Server mit dem Transport **Streamable HTTP** hinzu. Verwende `https://pharen.app/api/mcp` als Serveradresse und gib den Schlüssel als Bearer-Token im Header `Authorization` an. Falls der Client eine sichere Ablage für Zugangsdaten anbietet, nutze sie.
+
+## Verbindung prüfen
+
+Bitte den Client mit der Leseberechtigung für Listen um ein kurzes Ergebnis.
+
+> Zeig mir bis zu fünf Pharen-Listen, die dieser Schlüssel lesen kann.
+
+Über `search` findet Pharen MCP verfügbare Aktionen. Über `execute` ruft der Client sie auf. Falls der Verbindungsaufbau scheitert, prüfe Serveradresse, Schlüsselstatus und den im Client verwendeten Token. Meldet der Server eine Team-Begrenzung, verwende einen Schlüssel mit dem Zielbereich **Ganzer Workspace**. Fehlt eine bestimmte Aktion, prüfe den erforderlichen Scope und deinen Zugriff auf den Inhalt. Siehe [Fehler bei Authentifizierung und Zugriff](/de/api-reference/authentication#fehler-bei-authentifizierung-und-zugriff).

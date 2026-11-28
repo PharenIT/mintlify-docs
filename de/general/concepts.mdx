@@ -1,109 +1,42 @@
 ---
-title: "Kernkonzepte von Pharen Hub: Workspaces, Docs und Agents"
-sidebarTitle: "Konzepte"
-description: "Lerne die Bausteine von Pharen Hub kennen: Workspaces, Docs, Listen, Channels, Workflows, Freigaben, Rechte und AI Agents im gemeinsamen Arbeitsraum."
+title: "Grundbegriffe von Pharen Hub"
+sidebarTitle: "Grundbegriffe"
+description: "Lerne Workspaces, Teams, Docs, Listen, Kanäle, Workflows, Freigaben und Agents in Pharen Hub kennen."
 ---
-
-Pharen Hub ist am einfachsten zu verstehen als gemeinsamer Arbeitsraum.
-
-Dein Team hat weiterhin Dokumente, strukturierte Daten, Kommunikation, Prozesse und Entscheidungen. Der Unterschied ist: Diese Dinge liegen nicht mehr in getrennten Tools. Sie liegen in einem Workspace. Dadurch können Menschen und AI Agents mit demselben Kontext arbeiten.
 
 ## Workspace
 
-Ein Workspace ist das Zuhause für ein Team, eine Firma, eine Abteilung oder ein Kundenprojekt.
-
-Er enthält Mitglieder, Rechte, Docs, Listen, Channels, Workflows, AI-Einstellungen und Agents. Viele Teams starten mit einem Workspace. Größere Organisationen nutzen mehrere Workspaces, wenn Kunden, Tochtergesellschaften oder sensible Bereiche getrennt bleiben sollen.
-
-<Tip>
-  Benenne einen Workspace nach dem Team oder Unternehmen, dem die Arbeit gehört. Vermeide Namen wie `Test` oder `Demo`, sobald echte Daten im System liegen.
-</Tip>
+Ein Workspace enthält Mitglieder, Einstellungen und gemeinsame Inhalte. Teams organisieren Personen und Inhalte innerhalb eines Workspace. Der aktive Workspace und das gewählte Team bestimmen mit, welche Module und Inhalte du siehst. [Workspace oder Team wechseln](/de/help/switch-workspace) · [Rollen und Berechtigungen prüfen](/de/admin/roles-and-permissions)
 
 ## Docs
 
-Docs sind für Wissen in Textform.
-
-Nutze sie für Playbooks, Briefings, Richtlinien, Meeting Notes, Prozessbeschreibungen und Recherche. Ein Doc kann allein stehen. Es wird aber stärker, wenn es Listen, Entscheidungen oder Workflows im selben Workspace referenziert.
-
-Gute Docs beantworten:
-
-- Was machen wir?
-- Warum ist das wichtig?
-- Wer ist verantwortlich?
-- Welche Daten oder Workflows hängen daran?
+Nutze [Docs in Space](/de/space/edit-docs) für Besprechungsnotizen, Anleitungen und andere Texte. In der [Freigabe des Docs](/de/help/sharing-access) prüfst du, wer es öffnen oder ändern kann.
 
 ## Listen
 
-Listen speichern strukturierte Arbeit.
-
-Nutze sie für CRM-Daten, Assets, Rechnungen, Onboarding-Aufgaben, Content-Pipelines, Support-Anfragen oder alles, was dein Team regelmäßig verfolgt. Eine Liste hat Felder, Ansichten, Status, Verantwortliche, Daten und Einträge, die Agents lesen oder aktualisieren können.
-
-<CardGroup cols={2}>
-  <Card title="Docs erklären die Arbeit" icon="file-text">
-    Nutze Docs für Kontext, Entscheidungen, Anleitungen und längeres Wissen.
-  </Card>
-  <Card title="Listen bewegen die Arbeit" icon="list-checks">
-    Nutze Listen für Einträge, Status, Zuständigkeit und wiederholbare operative Daten.
-  </Card>
-</CardGroup>
+In [Listen](/de/lists/overview) verwaltest du Einträge mit Feldern wie Status, Zuständigkeit oder Datum. Du kannst dieselben Einträge in [Tabelle, Kanban, Kalender oder Gantt](/de/lists/views) anzeigen.
 
 ## Channels und Mail
 
-Channels halten Kommunikation nah an der Arbeit. Sie eignen sich für Projekträume, Team-Updates und kurze Abstimmungen.
-
-Mail verbindet externe Kommunikation mit Workflows. Eine eingehende E-Mail kann Auslöser, Kontext oder Teil des Audit Trails sein.
+Nutze [Kanäle](/de/channels/overview) für Teamgespräche oder Direktnachrichten. [Verbinde dein Postfach](/de/mail/connect), um E-Mails in Pharen zu bearbeiten.
 
 ## Workflows
 
-Workflows machen wiederholbare Prozesse sichtbar und steuerbar.
-
-Ein Workflow kann manuell starten, durch eine E-Mail, eine Listenänderung, einen Zeitplan, einen API Call oder einen Agent. Er kann Freigaben einholen, Einträge aktualisieren, Nachrichten senden, externe Systeme aufrufen und einen Audit Trail schreiben.
-
-Nutze Workflows, wenn ein Prozess Regeln hat:
-
-- Etwas braucht eine Freigabe.
-- Ein Eintrag ändert seinen Status.
-- Eine Person oder ein Team muss informiert werden.
-- Eine wiederholte Aufgabe soll nicht jedes Mal manuell passieren.
-- Ein Agent braucht einen kontrollierten Ausführungspfad.
+Ein [Workflow](/de/workflows/overview) beginnt mit einem Auslöser und führt die konfigurierten Aktionen aus. Teste ihn mit Beispieldaten. In der [Laufhistorie](/de/workflows/runs) siehst du, welche Schritte ausgeführt wurden und was sie zurückgegeben haben.
 
 ## Freigaben
 
-Freigaben halten Automatisierung verantwortlich.
-
-Ein Agent oder Workflow kann Arbeit vorbereiten. Sensible Aktionen können trotzdem eine menschliche Entscheidung brauchen. Das ist wichtig bei Rechnungen, Signaturen, Kundenkommunikation, Zugriffsrechten und allem mit rechtlicher oder finanzieller Wirkung.
-
-<Note>
-  Ziel ist nicht, Menschen aus dem Prozess zu entfernen. Ziel ist, wiederholte Koordination zu entfernen und Verantwortung klar zu halten.
-</Note>
+Eine Freigabe im Arbeitsablauf bittet eine Person um eine Entscheidung. Prüfe die verfügbaren Aktionen im [Workflow-Editor](/de/workflows/actions) und teste, wie der Ablauf nach einer Antwort weitergeht. In der [Zugriffsfreigabe](/de/help/sharing-access) stellst du ein, wer einzelne Inhalte öffnen, bearbeiten oder teilen kann.
 
 ## AI Assistants und Agents
 
-AI Assistants sind interaktiv. Du fragst, sie antworten oder helfen dir bei einer Aufgabe.
-
-AI Agents sind konfigurierte Worker. Sie haben Anweisungen, Zugriff, Tools und eine Aufgabe. Sie können manuell, geplant oder aus Workflows gestartet werden.
-
-Wichtig ist der Kontext. Ein guter Agent braucht mehr als einen Prompt. Er braucht die richtigen Docs, Listeneinträge, Rechte, Freigaben und vorherige Entscheidungen.
+Starte einen [KI-Chat](/de/ai/overview), um eine Frage zu stellen und nachzufragen. Erstelle einen [Agent](/de/agents/overview), um Anweisungen, ausgewählte Quellen und Werkzeuge für eine wiederkehrende Aufgabe erneut zu verwenden.
 
 ## Wie alles zusammenspielt
 
-Ein typischer Ablauf sieht so aus:
+Probiere die Schritte in einem Team mit Testdaten aus.
 
-<Steps>
-  <Step title="Eine Anfrage kommt rein">
-    Eine Kundenmail, ein Listeneintrag, ein Formular oder eine manuelle Aufgabe startet den Prozess.
-  </Step>
-  <Step title="Kontext wird gesammelt">
-    Ein Workflow oder Agent liest die passenden Docs, Listeneinträge und vorherigen Aktivitäten.
-  </Step>
-  <Step title="Arbeit wird vorbereitet">
-    Der Agent entwirft eine Antwort, aktualisiert einen Eintrag, extrahiert Daten oder schlägt den nächsten Schritt vor.
-  </Step>
-  <Step title="Ein Mensch gibt frei">
-    Wenn es sensibel wird, fragt der Workflow die richtige Person nach einer Entscheidung.
-  </Step>
-  <Step title="Das System dokumentiert den Schritt">
-    Aktion, Entscheidung und Kontext bleiben im Workspace sichtbar.
-  </Step>
-</Steps>
-
-Die Produktidee in einem Satz: gemeinsamer Kontext, kontrollierte Ausführung, sichtbare Arbeit.
+1. [Erstelle ein Doc in Space](/de/space/edit-docs) mit dem Titel „Demo-Zugänge“. Halte darin fest, was bei einer abgelaufenen Einladung zu tun ist, und [teile es mit dem Testteam](/de/help/sharing-access).
+2. [Erstelle eine Testliste](/de/lists/overview) namens „Support-Anfragen“ und füge den Eintrag „Demo-Zugang“ hinzu.
+3. [Erstelle einen manuellen Workflow](/de/workflows/overview), der den Testeintrag liest. Prüfe in der [Laufhistorie](/de/workflows/runs), welcher Eintrag zurückgegeben wurde.
+4. [Erstelle einen Test-Agenten](/de/agents/overview), [füge das Doc als Wissensquelle hinzu](/de/agents/knowledge-and-tools) und prüfe seine Antwort auf eine Frage zu abgelaufenen Einladungen.

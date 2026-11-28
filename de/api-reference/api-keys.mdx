@@ -9,7 +9,7 @@ API-Keys geben vertrauenswürdigen Skripten, internen Tools und Backend-Services
 Wenn du Codex oder ein anderes KI-Tool verbinden möchtest, findest du die Anleitung unter [Pharen MCP](/de/api-reference/mcp).
 
 <Warning>
-  Behandle API-Keys wie Passwörter. Lege sie nicht im Quellcode ab, nutze sie nicht in Client-Code und schreibe sie nicht in Logs.
+  Behandle API-Schlüssel wie Passwörter. Hinterlege den vollständigen Wert in einem Secret-Manager oder einer serverseitigen Umgebungsvariablen und beschränke den Zugriff auf die Integration, die ihn braucht.
 </Warning>
 
 ## Key erstellen
@@ -18,7 +18,7 @@ Du erstellst API-Keys direkt in Pharen Hub.
 
 <Steps>
   <Step title="API-Key-Einstellungen öffnen">
-    Gehe in deinem Workspace zu **Einstellungen → API-Keys**.
+    Öffne im gewünschten Workspace [**Einstellungen → Persönlich → API**](https://pharen.app/settings/api) und wähle **Neuer Schlüssel**.
   </Step>
   <Step title="Key benennen">
     Wähle einen kurzen, eindeutigen Namen wie `calendar-sync-production` oder `docs-import-worker`.
@@ -27,41 +27,20 @@ Du erstellst API-Keys direkt in Pharen Hub.
     Wähle **Ganzer Workspace** für workspaceweite Automatisierungen oder **Ausgewählte Teams**, wenn die Integration nur in bestimmten Teams funktionieren soll.
   </Step>
   <Step title="Berechtigungen auswählen">
-    Vergib nur die Rechte, die die Integration braucht. Listen, Docs, Kalender, Workflows und Agents können separat berechtigt werden.
+    Vergib nur die Rechte, die die Integration braucht. Prüfe die aufgelisteten Scopes vor dem Erstellen.
   </Step>
   <Step title="Key einmal kopieren">
-    Kopiere den generierten Key sofort. Pharen zeigt den vollständigen Key nur einmal an.
+    Wähle **Schlüssel erstellen** und kopiere den vollständigen `phk_`-Schlüssel, sobald Pharen ihn anzeigt. Pharen zeigt den vollständigen Wert einmal an.
   </Step>
 </Steps>
 
 ## API-Key-Anfragen testen
 
-Die Endpoint-Seiten in dieser Referenz nutzen den interaktiven Mintlify-Playground. Füge deinen Key in **Try it** unter **Authorization** ein, setze die Parameter und sende die Anfrage direkt aus der Dokumentation.
-
-Der Playground setzt **baseUrl** standardmässig auf `https://pharen.app`. Für ein lokales Backend ersetzt du diesen Wert durch `http://localhost:8000`.
+Unter [Authentifizierung](/de/api-reference/authentication) findest du einen Lesetest mit curl, Node.js oder Python. Den interaktiven Playground erklärt [Anfrage in der Referenz ausprobieren](/de/api-reference/introduction#anfrage-in-der-referenz-ausprobieren).
 
 ## Key verwenden
 
-Sende den Key bei jeder Anfrage mit. Bearer-Authentifizierung wird empfohlen:
-
-```bash
-curl https://pharen.app/api/calendar/events/ \
-  --request GET \
-  --header "Authorization: Bearer $PHAREN_API_KEY" \
-  --header "Content-Type: application/json"
-```
-
-Du kannst auch den Header `X-API-Key` verwenden, wenn ein Server-to-Server-Tool keinen `Authorization`-Header setzen kann:
-
-```bash
-curl https://pharen.app/api/calendar/events/ \
-  --request GET \
-  --header "X-API-Key: $PHAREN_API_KEY"
-```
-
-<Info>
-  API-Keys von Pharen beginnen mit `phk_`. Speichere den vollständigen Wert in einem Secret-Manager oder in einer Umgebungsvariable wie `PHAREN_API_KEY`.
-</Info>
+Sende `Authorization: Bearer` gefolgt von deinem Schlüssel oder nutze `X-API-Key` mit dem Schlüssel als vollständigem Header-Wert.
 
 ## Berechtigungsstufen
 
@@ -110,7 +89,7 @@ Workflows und Agents nutzen gezielte Ausführungsrechte.
 
 Jeder Key gehört zu einem Workspace. Ein workspaceweiter Key kann innerhalb dieses Workspaces überall arbeiten, wo Scopes und Berechtigungen der erstellenden Person es erlauben.
 
-Team-begrenzte Keys sind strenger. Sie greifen nur bei Anfragen, die eines der ausgewählten Teams adressieren. Nutze Team-Scope für produktive Automatisierungen, die einem Team oder Bereich gehören.
+Ein auf Teams begrenzter Schlüssel greift nur bei Anfragen an eines der ausgewählten Teams. Gib dessen UUID in dem Parameter an, den der Endpunkt erwartet, etwa `team_id` bei [Listen auflisten](/de/api-reference/lists/list-lists). [Pharen MCP](/de/api-reference/mcp) benötigt den Zielbereich **Ganzer Workspace**.
 
 ## Ablauf und Rotation
 
@@ -119,21 +98,19 @@ Ein Ablaufdatum ist optional, aber für temporäre Jobs und externe Integratione
 1. Erstelle einen Ersatz-Key mit denselben oder engeren Scopes.
 2. Hinterlege den neuen Key im Secret-Manager.
 3. Prüfe, ob die Integration mit dem neuen Key funktioniert.
-4. Widerrufe den alten Key unter **Einstellungen → API-Keys**.
+4. Öffne **Einstellungen → Persönlich → API**, wähle beim alten Schlüssel **Widerrufen** und bestätige.
+
+Wenn jemand anderes den Schlüssel erhalten haben könnte, widerrufe ihn sofort. Integrationen mit diesem Schlüssel verlieren den Zugriff unmittelbar.
 
 ## Häufige Fehler
 
-| Status | Bedeutung | Lösung |
-| --- | --- | --- |
-| `401 Unauthorized` | Der Key fehlt, ist fehlerhaft, abgelaufen, widerrufen oder ungültig. | Prüfe Header, Secret-Wert und Key-Status. |
-| `403 Forbidden` | Der Key ist gültig, hat aber nicht den nötigen Scope oder Zielbereich. | Ergänze den fehlenden Scope, wähle das richtige Team oder nutze einen anderen Key. |
-| `404 Not Found` | Die Zielressource ist für die erstellende Person nicht sichtbar. | Prüfe, ob die Ressource existiert und die erstellende Person noch Zugriff hat. |
+Unter [Fehler bei Authentifizierung und Zugriff](/de/api-reference/authentication#fehler-bei-authentifizierung-und-zugriff) findest du Hilfe zum Status des Schlüssels, zum erforderlichen Scope und zum Zielbereich.
 
 ## Best Practices
 
 - Erstelle einen Key pro Integration oder Umgebung.
-- Benenne Keys nach Job und Umgebung, nicht nach Person.
-- Nutze **Lesen** oder **Schreiben** statt **Vollzugriff**, wenn Löschen nicht nötig ist.
+- Nenne Aufgabe und Umgebung im Namen des Schlüssels.
+- Wähle **Vollzugriff** nur, wenn die Integration Daten löschen muss.
 - Nutze Team-Scope, wenn eine Automatisierung zu einem einzelnen Team gehört.
 - Speichere Keys in einem Secret-Manager.
 - Widerrufe nicht mehr genutzte Keys sofort.

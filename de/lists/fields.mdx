@@ -1,11 +1,46 @@
 ---
-title: "Feldtypen und Validierung für Pharen Hub Listen"
+title: "Listenfelder anlegen und einstellen"
 sidebarTitle: "Felder"
-description: "Referenz aller Feldtypen in Pharen Hub Listen — Text, Zahl, Datum, Auswahl, Relation und Formel — inklusive Validierungsoptionen und Einsatztipps."
+description: "Füge einer Pharen-Liste Spalten hinzu, wähle die passenden Feldtypen und lege Optionen und Regeln fest."
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Ein Feld bestimmt, welche Werte du in eine Spalte eintragen kannst. Wähle den Typ danach, wie du die Werte später nutzt. Mit einem Feld vom Typ **Auswahl** kannst du beispielsweise die Einträge in einer Kanban-Ansicht nach Status gruppieren.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/lists/fields).
-</Note>
+## Eine Spalte hinzufügen
+
+<Steps>
+  <Step title="Spaltenmenü öffnen">
+    Öffne eine Liste in einer Tabellenansicht und wähle das **+** rechts neben den Spaltenüberschriften. Die Schaltfläche heißt **Spalte hinzufügen**.
+  </Step>
+  <Step title="Feld benennen und Typ auswählen">
+    Gib einen Namen wie „Status“ ein und wähle anschließend einen Typ wie **Auswahl**. Für eine **Listen-Verknüpfung** wählst du die Zielliste aus. Für eine **Formel** gibst du einen Ausdruck wie `[Preis] * [Menge]` mit den Namen vorhandener Zahlenfelder ein. Bestätige eine eingerichtete Verknüpfung oder Formel mit **Spalte erstellen**.
+  </Step>
+  <Step title="Optionen und Regeln festlegen">
+    Wähle in einer vorhandenen Tabellenzeile **Eintrag öffnen**. Klicke in der Eintragsansicht auf den Feldnamen und dann auf **Bearbeiten**. Mit **Option hinzufügen** kannst du für ein Statusfeld beispielsweise „Entwurf“, „In Prüfung“ und „Veröffentlicht“ anlegen. Unter **Validierung** kannst du das Feld als Pflichtfeld markieren oder ein Muster für Werte wie einen zweistelligen Buchstabencode hinterlegen.
+  </Step>
+</Steps>
+
+Für einen anderen sichtbaren Spaltennamen öffne das Menü im Spaltenkopf und bearbeite die **Beschriftung**. Bestehende Workflows und Formulare verwenden weiterhin den Feldnamen.
+
+## Feldtypen
+
+| Typ | Geeignet für |
+| --- | --- |
+| **Text** | Titel, kurze Notizen oder Kennungen. |
+| **Nummer** | Mengen, Preise oder Werte für Formeln. |
+| **Auswahl** | Eine Option aus vorgegebenen Werten, etwa ein Status. |
+| **Mehrfachauswahl** | Mehrere Optionen, etwa Schlagwörter für verschiedene Kanäle. |
+| **Datum** | Einen Termin oder ein Start- oder Enddatum für eine Ansicht. |
+| **Kontrollkästchen** | Ja-oder-nein-Angaben wie eine erfolgte Textfreigabe. |
+| **URL/Link** | Eine Webadresse, etwa die eines veröffentlichten Artikels. |
+| **Code** | Einen Codeausschnitt zum Kopieren. |
+| **Hub-Inhalt** | Links zu sichtbaren Docs, Listen, Workflows oder Agenten. |
+| **Listen-Verknüpfung** | Eine Verbindung zu einem Eintrag derselben oder einer anderen Liste, etwa zur Kampagne eines Beitrags. |
+| **Datei** | Eine Datei zum Hoch- oder Herunterladen im Eintrag. |
+| **Bild** | Ein Bild mit Vorschau. |
+| **Rich-Text** | Längere Beschreibungen mit formatierten Blöcken. |
+| **Standort** | Eine Adresse mit Kartenansicht. |
+| **Benutzer** | Ein Workspace-Mitglied, etwa die für einen Beitrag verantwortliche Person. |
+| **Formel** | Einen aus Feldern des Eintrags berechneten Wert. |
+
+Mit [Listenansichten](/de/lists/views) kannst du dieselben Einträge nach Status oder Datum organisieren. Wenn die Einträge bereits in einer Tabellenkalkulation stehen, lege zuerst die Zielspalten an und [importiere dann die CSV-Datei](/de/help/list-csv).

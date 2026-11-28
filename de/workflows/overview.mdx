@@ -1,11 +1,27 @@
 ---
-title: "Aufgaben mit Pharen Hub Workflows automatisieren"
-sidebarTitle: "Überblick"
-description: "Verstehe, wie Pharen Hub Workflows Trigger und Aktionen verknüpfen, um wiederkehrende Arbeit in Listen, Docs, Channels, Mail und KI-Agenten zu lösen."
+title: "Deinen ersten Workflow erstellen und testen"
+sidebarTitle: "Erster Workflow"
+description: "Baue einen Workflow, der auf Knopfdruck einen Testeintrag aus einer Liste liest."
+keywords: ["Workflow erstellen","Workflow testen","manueller Trigger"]
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Ein Workflow verbindet einen Auslöser mit Aktionen. In diesem Beispiel startest du den Workflow von Hand und liest einen Testeintrag. Du brauchst ein aktives Team mit Berechtigungen zum Erstellen und Ausführen von Workflows sowie Lesezugriff auf die Liste.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/workflows/overview).
-</Note>
+<Steps>
+  <Step title="Testdaten anlegen">
+    [Erstelle eine Liste](/de/lists/overview) „Support-Anfragen“ und füge den Eintrag „Demo-Zugang“ hinzu. Wenn deine Liste ein Statusfeld hat, setze den Status auf „Offen“.
+  </Step>
+  <Step title="Leeren Workflow erstellen">
+    Öffne **Workflows**, wähle **Neuer Workflow** und starte mit **Leerer Workflow**. Nenne ihn „Support-Anfrage lesen“. Wähle im Editor **Manueller Trigger**.
+  </Step>
+  <Step title="Listeneintrag lesen">
+    Füge hinter dem Trigger den Knoten **List Action** hinzu. Wähle die Aktion **Get Row(s)**, die Liste „Support-Anfragen“ und unter **Row** den Eintrag „Demo-Zugang“. Prüfe die Verbindung der beiden Knoten und warte, bis im Editor **Gespeichert** steht.
+  </Step>
+  <Step title="Testlauf prüfen">
+    Wähle **Workflow starten**. Öffne danach **Läufe**, wähle die Ausführung und markiere den Listenknoten. Unter **Ausgaben** sollte der Testeintrag erscheinen.
+  </Step>
+</Steps>
+
+Der Testlauf dient zur Prüfung deines Entwurfs. Wenn du später einen automatischen [Trigger](/de/workflows/triggers) einrichtest, stellst du den Workflow nach der Prüfung mit dem Status-Schalter auf **Live**. Prüfe vorher, welches Ereignis welche Aktion auslöst.
+
+Wenn **Workflow starten** fehlt, prüfe, ob ein manueller Trigger vorhanden ist, die Änderungen gespeichert sind und du im aktiven Team ausführen darfst. Bei einem Fehler hilft der Leitfaden zu [Workflow-Läufen](/de/workflows/runs).
