@@ -21,3 +21,11 @@ Start with:
 - HTTP returns 404: remote application HTTP is intentionally closed until TLS exists.
 
 Never share `.env`, a `pharen_` key, instance secret, bootstrap token, complete Compose output, database contents, or uploaded file content with support.
+
+## macOS blocks the terminal interface
+
+If Gatekeeper blocks `pharen-installer-Darwin-arm64` in a verified runtime archive, start the installer in text mode. Run this command in the extracted directory with Docker Desktop running.
+
+```bash
+NO_COLOR=1 ./install.sh
+```

@@ -6,38 +6,71 @@ description: "Installiere und initialisiere das Digest-gebundene Pharen Hub Rele
 
 ## Release herunterladen
 
-Pharen schaltet dein GitHub-Konto nach Kauf oder Freigabe einer Evaluation für Release und Container-Images frei. Melde dich mit diesem Konto an. Ersetze `vX.Y.Z` durch die von Pharen angegebene Version.
+Öffne die [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases) und wähle ein stabiles Release mit Laufzeitarchiv. Lade `elev8-labs-selfhost-vX.Y.Z.tar.gz` und `release-assets-SHA256SUMS` aus demselben Release herunter. Für die Einrichtung benötigst du eine [Produktions- oder Testlizenz](/de/self-hosting/prerequisites#zugriff-und-netzwerk).
+
+## Archiv prüfen und entpacken
+
+Führe die Befehle im Download-Ordner aus. Setze `VERSION` auf die Version im Dateinamen des Archivs.
 
 ```bash
-gh auth login
 VERSION=vX.Y.Z
-gh release download "$VERSION" \
-  --repo PharenIT/ELEV8-Labs \
-  --pattern "elev8-labs-selfhost-$VERSION.tar.gz" \
-  --pattern "release-assets-SHA256SUMS"
-sha256sum -c release-assets-SHA256SUMS --ignore-missing
+```
+
+<CodeGroup>
+```bash Linux
+sha256sum --ignore-missing -c release-assets-SHA256SUMS
+```
+
+```bash macOS
+shasum -a 256 "elev8-labs-selfhost-$VERSION.tar.gz"
+```
+</CodeGroup>
+
+Prüfe unter Linux, dass beim Laufzeitarchiv `OK` steht. Vergleiche unter macOS die Ausgabe mit der passenden Zeile in `release-assets-SHA256SUMS`.
+
+Prüfe mit der GitHub CLI den Herkunftsnachweis des Builds. Melde dich in der CLI an, wenn sie dich dazu auffordert.
+
+```bash
 gh attestation verify "elev8-labs-selfhost-$VERSION.tar.gz" \
-  --repo PharenIT/ELEV8-Labs
+  --repo PharenIT/Pharen-Hub \
+  --signer-workflow PharenIT/Pharen-Hub/.github/workflows/selfhost-release.yml
+```
+
+Entpacke anschließend das Archiv und prüfe seinen Inhalt.
+
+```bash
 tar -xzf "elev8-labs-selfhost-$VERSION.tar.gz"
 cd "elev8-labs-selfhost-$VERSION"
+```
+
+<CodeGroup>
+```bash Linux
 sha256sum -c SHA256SUMS
 ```
 
-Brich ab, wenn eine Checksum- oder Provenienzprüfung fehlschlägt. Kontaktiere [Pharen](https://pharen.de/en/contact), statt ein ungeprüftes Archiv zu verwenden.
+```bash macOS
+shasum -a 256 -c SHA256SUMS
+```
+</CodeGroup>
+
+Brich ab und kontaktiere [Pharen](https://pharen.de/en/contact), wenn eine Prüfsumme oder der Herkunftsnachweis fehlschlägt.
 
 ## Konfigurieren und starten
 
-Starte `./pharen setup`. Gib genau eine `PHAREN_PUBLIC_URL` ein. Füge den `PHAREN_LICENSE_KEY` im verdeckten Prompt ein.
-
-Setup leitet Hostname, Frontend-, WebSocket-, CSRF- und TLS-Werte ab. Es schreibt `.env` atomar mit Modus `0600`. Es gibt keine HTTP-Setup-Seite und keinen Setup-Port.
+Öffne ein Terminal im entpackten Ordner. Die Vorabprüfung kontrolliert Docker, Compose und den Release-Ordner. Der Installer richtet die Installation ein, lädt die festgelegten Container-Images und wartet auf den Start der Dienste.
 
 ```bash
-./pharen setup
-./pharen doctor
-./pharen start
+./install.sh --preflight
+./install.sh
 ./pharen status
 ```
 
-Öffne anschließend den einmaligen Owner-Bootstrap-Link. Halte das Bootstrap-Token geheim. Konfiguriere den E-Mail-Versand, bevor du weitere Benutzer einlädst.
+Wähle bei einer Neuinstallation **Start guided setup**. Gib die öffentliche URL und den Lizenzschlüssel ein, wenn der Installer danach fragt. Verwende HTTPS für einen entfernten Host. Für einen lokalen Test kannst du eine Loopback-URL wie `http://localhost` verwenden und Turnstile bei der Abfrage überspringen. Der Installer speichert `.env` mit Modus `0600`.
 
-Bei Problemen helfen `./pharen logs init` und `./pharen logs license-agent`.
+Wenn der mitgelieferte Helfer verfügbar ist, zeigt der Installer eine Terminaloberfläche an. Mit `NO_COLOR=1 ./install.sh` startest du den Textmodus. [Hilfe bei Installationsproblemen](/de/self-hosting/troubleshooting#gatekeeper-blockiert-den-installer)
+
+## Erstes Administratorkonto erstellen
+
+Wähle **Create the first administrator** in der Terminaloberfläche oder öffne den ausgegebenen privaten Einrichtungslink. Wenn die Einrichtung noch offen ist, kannst du den Link mit `./install.sh --owner-link` in einem privaten Terminal erneut anzeigen. Halte den einmaligen Link geheim.
+
+Prüfe [HTTPS](/de/self-hosting/tls-proxy), den [E-Mail-Versand](/de/self-hosting/configuration#transaktionale-e-mails) und das Konto-Löschjournal aus `docs/ERASURE_JOURNAL.md` im Release, bevor du den Zugang für andere öffnest.

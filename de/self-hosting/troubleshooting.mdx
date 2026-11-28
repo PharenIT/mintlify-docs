@@ -19,3 +19,11 @@ description: "Diagnostiziere Setup-, Lease-, Parser-, Proxy-, Registrierungs- un
 - HTTP liefert 404: Remote-HTTP bleibt absichtlich geschlossen, bis TLS existiert.
 
 Teile niemals `.env`, `pharen_`-Key, Instance Secret, Bootstrap-Token, vollständige Compose-Ausgabe, Datenbankinhalte oder Upload-Inhalte mit dem Support.
+
+## Gatekeeper blockiert den Installer
+
+Wenn Gatekeeper `pharen-installer-Darwin-arm64` aus einem verifizierten Laufzeitarchiv blockiert, starte den Installer im Textmodus. Führe den Befehl im entpackten Ordner aus, während Docker Desktop läuft.
+
+```bash
+NO_COLOR=1 ./install.sh
+```
