@@ -1,0 +1,28 @@
+---
+title: "Self-hosting prerequisites"
+sidebarTitle: "Prerequisites"
+description: "Check the supported platform, network, license, storage, and operator requirements before installing Pharen Hub."
+---
+
+## Supported platform
+
+The Pharen Hub release includes Linux container images for `amd64` and `arm64`. Use Docker Engine on Linux or Docker Desktop on an Apple Silicon Mac, with Docker Compose 2.24 or newer. Install the [GitHub CLI](https://cli.github.com/) to verify the build attestation.
+
+Use a dedicated host. The following sizes are starting points for a small team:
+
+| Environment | CPU | Memory | Local SSD |
+| --- | ---: | ---: | ---: |
+| Evaluation or light use | 4 vCPU | 8 GiB | 50 GiB |
+| Recommended production baseline | 8 vCPU | 16 GiB | 100 GiB |
+
+Database records, uploaded media, container images, and local backups consume additional storage. Monitor disk usage and increase capacity before it reaches 80%. Keep backup capacity outside the application host.
+
+## Access and network
+
+Download the runtime archive and checksums from [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases). Release downloads and container pulls are available without GitHub credentials. Business production self-hosting requires one paid license per installation. Pharen issues 14-day keys for evaluation. Contact [Pharen](https://pharen.de/en/contact) if you need a license key.
+
+Allow outbound HTTPS to `github.com`, `api.github.com`, `ghcr.io`, and `billing.pharen.app`. Production also needs a DNS name and inbound TCP 80/443. If you use an external proxy, you must be able to restrict the application host to that proxy's CIDRs.
+
+## Operator responsibilities
+
+Your technical operator must maintain DNS, TLS, email delivery, encrypted backups, upgrades, monitoring, and incident response. Use encrypted backup storage and keep an encrypted off-site copy. Do not reuse a development `.env`, database, volume, customer credential, or production customer data for testing.

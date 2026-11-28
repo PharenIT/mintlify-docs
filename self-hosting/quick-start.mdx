@@ -1,0 +1,76 @@
+---
+title: "Self-host quick start"
+sidebarTitle: "Quick start"
+description: "Install and bootstrap the digest-pinned Pharen Hub release with the terminal setup flow."
+---
+
+## Download the release
+
+Open [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases) and select a stable release that includes the runtime archive. Download `elev8-labs-selfhost-vX.Y.Z.tar.gz` and `release-assets-SHA256SUMS` from the same release. You need a production or evaluation [license](/self-hosting/prerequisites#access-and-network) for setup.
+
+## Verify and extract the archive
+
+Run the commands from your download directory. Set `VERSION` to the version in the archive filename.
+
+```bash
+VERSION=vX.Y.Z
+```
+
+<CodeGroup>
+```bash Linux
+sha256sum --ignore-missing -c release-assets-SHA256SUMS
+```
+
+```bash macOS
+shasum -a 256 "elev8-labs-selfhost-$VERSION.tar.gz"
+```
+</CodeGroup>
+
+On Linux, confirm that the runtime archive is marked `OK`. On macOS, compare the output with the matching line in `release-assets-SHA256SUMS`.
+
+Use the GitHub CLI to verify the build attestation. Sign in to the CLI if prompted.
+
+```bash
+gh attestation verify "elev8-labs-selfhost-$VERSION.tar.gz" \
+  --repo PharenIT/Pharen-Hub \
+  --signer-workflow PharenIT/Pharen-Hub/.github/workflows/selfhost-release.yml
+```
+
+Extract the archive after verification and check its contents.
+
+```bash
+tar -xzf "elev8-labs-selfhost-$VERSION.tar.gz"
+cd "elev8-labs-selfhost-$VERSION"
+```
+
+<CodeGroup>
+```bash Linux
+sha256sum -c SHA256SUMS
+```
+
+```bash macOS
+shasum -a 256 -c SHA256SUMS
+```
+</CodeGroup>
+
+If a checksum or attestation fails, stop and contact [Pharen](https://pharen.de/en/contact).
+
+## Configure and start
+
+Open a terminal in the extracted directory. The preflight checks Docker, Compose and the release directory. The installer configures the installation, pulls the pinned container images and waits for the services to start.
+
+```bash
+./install.sh --preflight
+./install.sh
+./pharen status
+```
+
+On a fresh install, choose **Start guided setup** and enter the public URL and license key when prompted. Use HTTPS on a remote host. For a local trial, use a loopback URL such as `http://localhost` and skip Turnstile when prompted. The installer writes `.env` with mode `0600`.
+
+The installer uses a terminal interface when the bundled helper is available. For plain text, run `NO_COLOR=1 ./install.sh`. [Troubleshoot the installer](/self-hosting/troubleshooting#macos-blocks-the-terminal-interface).
+
+## Create the first administrator
+
+Choose **Create the first administrator** in the terminal interface or open the private setup link printed by the installer. If setup is still pending, run `./install.sh --owner-link` to get the link in a private terminal. Keep the one-time link private.
+
+Before opening access to users, verify [HTTPS](/self-hosting/tls-proxy), [email delivery](/self-hosting/configuration#transactional-email), and the account-deletion journal described in `docs/ERASURE_JOURNAL.md` in the release.
