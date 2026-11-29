@@ -1,0 +1,28 @@
+---
+title: "Voraussetzungen für Self-Hosting"
+sidebarTitle: "Voraussetzungen"
+description: "Prüfe Plattform, Netzwerk, Lizenz, Speicher und Betriebsanforderungen vor der Installation von Pharen Hub."
+---
+
+## Unterstützte Plattform
+
+Das Pharen-Hub-Release enthält Linux-Container-Images für `amd64` und `arm64`. Nutze Docker Engine unter Linux oder Docker Desktop auf einem Mac mit Apple Silicon. Du brauchst Docker Compose ab Version 2.24 und die [GitHub CLI](https://cli.github.com/), um den Herkunftsnachweis des Builds zu prüfen.
+
+Nutze einen dedizierten Host. Die folgenden Größen sind Startwerte für ein kleines Team:
+
+| Umgebung | CPU | Arbeitsspeicher | Lokale SSD |
+| --- | ---: | ---: | ---: |
+| Evaluation oder geringe Last | 4 vCPU | 8 GiB | 50 GiB |
+| Empfohlene Produktionsbasis | 8 vCPU | 16 GiB | 100 GiB |
+
+Datenbankeinträge, Uploads, Container-Images und lokale Backups benötigen zusätzlichen Speicher. Überwache die Belegung und erweitere den Speicher vor 80 Prozent Auslastung. Halte Backup-Kapazität außerhalb des Applikationshosts vor.
+
+## Zugriff und Netzwerk
+
+Lade das Laufzeitarchiv und die Prüfsummen aus den [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases) herunter. Für den Release-Download und das Laden der Container-Images brauchst du keinen GitHub-Login. Für den geschäftlichen Produktivbetrieb brauchst du eine bezahlte Lizenz pro Installation. Pharen stellt für Tests 14 Tage gültige Schlüssel aus. Kontaktiere [Pharen](https://pharen.de/en/contact), wenn du einen Lizenzschlüssel benötigst.
+
+Erlaube ausgehendes HTTPS zu `github.com`, `api.github.com`, `ghcr.io` und `billing.pharen.app`. Für Produktion benötigst du außerdem einen DNS-Namen und eingehendes TCP 80/443. Bei einem externen Proxy musst du den Applikationshost auf dessen CIDRs beschränken können.
+
+## Verantwortung des Betreibers
+
+Deine technische Ansprechperson muss DNS, TLS, E-Mail-Versand, verschlüsselte Backups, Updates, Monitoring und Incident Response betreuen. Nutze verschlüsselten Backup-Speicher und eine verschlüsselte Offsite-Kopie. Verwende für Tests keine Entwicklungs-`.env`, bestehende Datenbank, vorhandene Volumes, Kundenzugangsdaten oder Produktionsdaten.
