@@ -1,0 +1,26 @@
+---
+title: "Set up workspace single sign-on"
+sidebarTitle: "Single sign-on"
+description: "Connect an OpenID Connect provider and test company sign-in as the Pharen workspace owner."
+keywords: ["SSO", "OIDC", "Microsoft Entra", "Google Workspace", "company sign-in"]
+---
+
+The workspace owner can configure single sign-on (SSO). You need access to the identity provider's administration console and an OpenID Connect client for Pharen.
+
+<Steps>
+  <Step title="Register the client with your identity provider">
+    Register a web client with the provider. Use the HTTPS callback for your Pharen deployment, ending in `/api/auth/sso/callback/`. If you need the API hostname for your deployment, [ask Pharen support](/help/contact-support) before enabling the provider.
+  </Step>
+  <Step title="Add the provider in Pharen">
+    [Switch to the workspace](/help/switch-workspace) and open [Settings → Workspace → Single Sign-On](https://pharen.app/settings/organization/sso). Choose **Add SSO provider** and select the Google, Microsoft, or OpenID Connect preset. Check the issuer and discovery URLs against your provider's settings. Enter the client ID, client secret, and required scopes.
+  </Step>
+  <Step title="Test sign-in">
+    Save and enable the provider. Choose **Test SSO** and complete sign-in with a test account authorized for the workspace. Verify the email address and workspace you land in before sharing the sign-in instructions.
+  </Step>
+</Steps>
+
+## If the test fails
+
+Check the redirect URL including its trailing slash, the issuer and discovery URLs, the client credentials, and the test account's access at the identity provider. When updating an existing provider, leave the secret field blank to retain the current secret.
+
+Workspace members can follow [Company or provider sign-in](/help/sign-in#company-or-provider-sign-in). To review the separate workspace setting for two-factor authentication, see [Require two-factor authentication](/admin/two-factor-auth).

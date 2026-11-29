@@ -1,0 +1,39 @@
+---
+title: "Install and update Pharen on macOS"
+sidebarTitle: "Install and update"
+description: "Choose the right Pharen Hub installer for your Mac and update your existing installation."
+keywords: ["macOS", "desktop", "Apple silicon", "Intel", "DMG", "update"]
+---
+
+Use Pharen Hub on your Mac to work with local Pharen documents and [sync them with your workspace](/desktop/sync).
+
+## Install Pharen Hub
+
+<Steps>
+  <Step title="Check your Mac's chip">
+    Open **Apple menu → About This Mac**. If you see an Apple chip, choose the **Apple silicon** installer marked `mac-arm64.dmg`. If you see an Intel processor, choose the **Intel** installer marked `mac-x64.dmg`.
+  </Step>
+  <Step title="Download and open the installer">
+    Download the matching DMG under **Assets** in the [latest Pharen Hub release](https://github.com/PharenIT/Public-Assets/releases/latest). The public macOS installers are signed and notarized by Apple. Open the DMG and drag **Pharen Hub Desktop** into **Applications**.
+  </Step>
+  <Step title="Open Pharen and sign in">
+    Launch **Pharen Hub Desktop** from **Applications** and use the account for your workspace. If the sign-in page opens in your browser, return to the desktop app after signing in.
+  </Step>
+</Steps>
+
+## Update Pharen Hub
+
+In the app, choose **Help → Check for updates**. If an update is available, confirm the download, then confirm the restart when you're ready. If you replace the app with a fresh DMG, keep your existing Pharen profile and sync folder so you can continue with your local files. [Pharen Hub release notes](https://github.com/PharenIT/Public-Assets/releases/latest)
+
+<Note>
+  If macOS still has an older Pharen Finder extension loaded after installation or update, restart your Mac before using the Finder cloud location. The ordinary local sync folder works separately. [Pharen Hub v0.1.2 release notes](https://github.com/PharenIT/Public-Assets/releases/tag/v0.1.2)
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Set up the sync folder" icon="folder" href="/desktop/sync">
+    Connect a workspace and check when changes reach the cloud.
+  </Card>
+  <Card title="Troubleshoot sign-in" icon="key" href="/help/sign-in">
+    Check your account, company sign-in, or two-factor code.
+  </Card>
+</CardGroup>

@@ -1,11 +1,23 @@
 ---
-title: "Aktionen für Pharen Hub Workflows konfigurieren"
+title: "Aktionen und Daten im Workflow konfigurieren"
 sidebarTitle: "Aktionen"
-description: "Füge Aktionen hinzu und konfiguriere sie, um Datensätze zu aktualisieren, Nachrichten zu senden, APIs aufzurufen oder KI-Agenten im Workflow zu nutzen."
+description: "Füge einen Aktionsknoten hinzu, wähle seine Eingaben und prüfe die Ausgabe eines Testlaufs."
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Eine Aktion arbeitet mit den Daten aus dem Trigger oder einem vorherigen Knoten. Je nach Aktion kannst du Daten lesen oder ändern. Kläre vor dem Test, welche Liste, Verbindung oder Ressource die Aktion verwendet.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/workflows/actions).
-</Note>
+<Steps>
+  <Step title="Knoten hinzufügen und verbinden">
+    Öffne deinen [Test-Workflow](/de/workflows/overview) und füge hinter dem Auslöser einen Knoten hinzu. Suche nach **List Action** und prüfe auf der Arbeitsfläche, dass der Trigger mit der Aktion verbunden ist.
+  </Step>
+  <Step title="Eingaben festlegen">
+    Wähle zum Lesen **Get Row(s)** und die Liste „Support-Anfragen“. Für einen festen Testdatensatz wähle „Demo-Zugang“ unter **Row**. Wenn ein Feld von einem vorherigen Schritt abhängen soll, verwende die im Editor angebotene Ausgabe dieses Schritts. Prüfe den erwarteten Feldtyp.
+  </Step>
+  <Step title="Mit Testdaten ausführen">
+    Prüfe die markierten Pflichtfelder. Starte den Workflow mit den Testdaten und vergleiche unter [**Läufe**](/de/workflows/runs) die **Eingaben** und **Ausgaben** des Aktionsknotens.
+  </Step>
+</Steps>
+
+## Lese- und Schreibaktionen prüfen
+
+Verwende bei Schreibaktionen zum Testen einen dafür vorgesehenen Eintrag und prüfe das Ergebnis direkt in der [Listenansicht](/de/lists/views). Verwende bei verbundenen Diensten das vorgesehene Konto und prüfe die nötigen Rechte unter [Integrationen](/de/integrations/overview). Wenn ein Feld unerwartet leer ist, beginne bei der Ausgabe des vorherigen Knotens und prüfe, welchem Feld der Wert zugeordnet ist.

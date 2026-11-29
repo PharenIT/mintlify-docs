@@ -1,0 +1,27 @@
+---
+title: "Give an agent knowledge, plugins, and tools"
+sidebarTitle: "Knowledge and tools"
+description: "Add the sources, plugins, and tools your agent needs and check their access."
+---
+
+Use **Knowledge & memory** to select sources the agent can refer to in its answers. A tool lets the agent perform an action such as reading data from a connected service. A plugin provides a reusable capability for a particular task.
+
+## Add a knowledge source
+
+<Steps>
+  <Step title="Prepare a test document">
+    [Create a document in Space](/space/edit-docs) called “Demo access.” Add “If your invitation expires, ask the person who invited you for a new link.”
+  </Step>
+  <Step title="Add the source and an instruction">
+    Open the agent. In **Knowledge & memory**, add the document as a knowledge source. In **Instructions**, tell the agent to consult the document for demo access questions.
+  </Step>
+  <Step title="Check the source in the test chat">
+    Ask “What should I do if my invitation expired?” Compare the answer with the document. If it differs, check the selected source and the instruction for this task.
+  </Step>
+</Steps>
+
+## Plugins and connected tools
+
+Start with the capability the task requires. Select an available plugin in **Plugins**, or configure the tool you need in the editor. A plugin from [Space → Templates](/space/templates) and a connection to an external account have their own permissions. For a tool, check the connected account and the data the action can read or change. See [Integrations](/integrations/overview) for connection setup and help with expired sign-ins.
+
+If a source is missing, [check its sharing settings](/help/sharing-access). To inspect a tool call that has already run, open the [agent's history](/agents/automations-and-runs).

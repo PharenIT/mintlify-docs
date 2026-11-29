@@ -1,5 +1,46 @@
 ---
-title: "Field types and validation for lists"
+title: "Add and configure list fields"
 sidebarTitle: "Fields"
-description: "Reference for every Pharen Hub list field type, including text, number, date, select, relation, and formula fields, plus validation options."
+description: "Add columns to a Pharen list, choose the right field types, and define options and validation rules."
 ---
+
+A field defines what you can enter in a column. Choose it based on how you'll use the value. A **Select** field for status gives a Kanban view a set of columns to group records into.
+
+## Add a column
+
+<Steps>
+  <Step title="Open the column menu">
+    Open a list in a table view and select the **+** at the right of the column headers. The button is labeled **Add column**.
+  </Step>
+  <Step title="Name the field and choose its type">
+    Type a name, such as “Status”, then select a type, such as **Select**. For **List reference**, choose the target list. For **Formula**, enter an expression such as `[Price] * [Quantity]` using the names of existing number fields. Select **Create column** after configuring a reference or formula.
+  </Step>
+  <Step title="Set options and rules">
+    In the table, choose **Open entry** on an existing row. Select the field name in the entry panel and choose **Edit**. For a status field, use **Add option** to add values such as “Draft”, “In review”, and “Published”. In **Validation**, you can make a field required or enter a pattern for values such as a two-letter code.
+  </Step>
+</Steps>
+
+If you want a different label on the column, open its header menu and edit **Display label**. Existing workflows and forms continue to use the field name.
+
+## Field types
+
+| Type | Use it for |
+| --- | --- |
+| **Text** | Titles, short notes, or identifiers. |
+| **Number** | Quantities, prices, or values used in formulas. |
+| **Select** | One option from a predefined set, such as a status. |
+| **Multi-select** | Several options, such as tags for different channels. |
+| **Date** | A scheduled date or a start or end date for a view. |
+| **Checkbox** | A yes-or-no value, such as whether copy is approved. |
+| **URL/Link** | A web address, such as a published article. |
+| **Code** | A snippet people can copy. |
+| **Hub content** | Links to visible docs, lists, workflows, or agents. |
+| **List reference** | A link to a record in the same or another list, such as the campaign a post belongs to. |
+| **File** | A file people can upload or download from the record. |
+| **Image** | An image with a preview. |
+| **Rich text** | Longer descriptions with formatted blocks. |
+| **Location** | An address with a map. |
+| **User** | A workspace member, such as the owner of a post. |
+| **Formula** | A value calculated from fields in the record. |
+
+Use [list views](/lists/views) to organize the same records by status or date. If your records are already in a spreadsheet, set up the destination columns before you [import a CSV](/help/list-csv).

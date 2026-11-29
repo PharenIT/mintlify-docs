@@ -1,9 +1,27 @@
 ---
-title: "Automate tasks with Pharen Hub workflows"
-sidebarTitle: "Overview"
-description: "Understand how Pharen Hub workflows chain triggers and actions to automate repetitive work across lists, docs, channels, mail, and AI agents."
+title: "Create and test your first workflow"
+sidebarTitle: "First workflow"
+description: "Build a workflow that reads a sample record from a list when you run it by hand."
+keywords: ["create workflow","test run","manual trigger"]
 ---
 
-<Note>
-  Placeholder — content coming soon.
-</Note>
+A workflow connects a trigger to actions. In this example, you run it by hand and read a sample record. You need an active team with permission to create and run workflows and read access to the list.
+
+<Steps>
+  <Step title="Prepare sample data">
+    [Create a list](/lists/overview) called “Support requests” and add a record named “Demo access.” If your list has a status field, set it to “Open.”
+  </Step>
+  <Step title="Create a blank workflow">
+    Open **Workflows**, select **New workflow**, and start with **Blank workflow**. Name it “Read a support request.” Select **Manual Trigger** in the editor.
+  </Step>
+  <Step title="Read a record">
+    After the trigger, add a **List Action** node. Select **Get Row(s)**, the “Support requests” list, and the “Demo access” record under **Row**. Check that the two nodes are connected and wait for the editor to show **Saved**.
+  </Step>
+  <Step title="Check the test run">
+    Select **Start workflow**. Then open **Runs**, select the run, and click the list node. The sample record should appear under **Outputs**.
+  </Step>
+</Steps>
+
+Use the test run to check your draft. If you later set up an automatic [trigger](/workflows/triggers), use the status switch to set the workflow to **Live** after testing. Check which event starts which action before you publish.
+
+If **Start workflow** is missing, check that you have a manual trigger, that changes are saved, and that you can run workflows in the active team. See [Workflow runs](/workflows/runs) if a run fails.

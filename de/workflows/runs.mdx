@@ -1,0 +1,30 @@
+---
+title: "Workflow-Läufe und Fehler prüfen"
+sidebarTitle: "Läufe und Fehler"
+description: "Finde einen Workflow-Lauf, prüfe seine Schritte und entscheide, wann du ihn wiederholen kannst."
+keywords: ["Workflow Fehler","Workflow startet nicht","Lauf wiederholen"]
+---
+
+Unter **Läufe** kannst du eine Ausführung öffnen und sehen, welche Schritte erreicht wurden. Wähle zuerst den Workflow im Team, in dem er ausgeführt wurde.
+
+<Steps>
+  <Step title="Ausführung finden">
+    Öffne **Läufe** und wähle anhand der Startzeit und des Status die passende Ausführung. Klicke im Ablauf den ersten Knoten an, der als fehlerhaft markiert ist.
+  </Step>
+  <Step title="Schritt untersuchen">
+    Prüfe **Eingaben**, **Ausgaben** und die Meldung in den **Ausführungsdetails**. Beim Test „Support-Anfrage lesen“ sollten die richtige Liste und der Testeintrag in der List Action erscheinen.
+  </Step>
+  <Step title="Ursache beheben und erneut testen">
+    Korrigiere die Konfiguration im Editor oder stelle die erforderliche Verbindung wieder her. Prüfe die Einstellung mit einem neuen Testlauf. Nutze **Erneut versuchen**, wenn die Aktion für den Lauf angeboten wird und du geprüft hast, welche Schritte bereits Änderungen vorgenommen haben.
+  </Step>
+</Steps>
+
+## Wenn kein Lauf erscheint
+
+Für einen manuellen Lauf prüfe das Team, deine Berechtigung und den [manuellen Trigger](/de/workflows/overview). Bei einem automatischen Ablauf prüfe, ob der Workflow **Live** ist und die Quelle ein Ereignis geliefert hat, das zum [Trigger](/de/workflows/triggers) passt. Bei Verbindungsfehlern öffne die [Integrationen](/de/integrations/overview).
+
+<Warning>
+  Prüfe vor einem erneuten Lauf, ob ein vorheriger Schritt bereits Daten geändert oder Nachrichten verschickt hat. Kontrolliere die betroffenen Daten, bevor du die Aktion erneut auslöst.
+</Warning>
+
+Unter **Versionen** kannst du gespeicherte Stände vergleichen und einen früheren Stand als Entwurf wiederherstellen. Prüfe den Entwurf vor der Veröffentlichung.

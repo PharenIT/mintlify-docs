@@ -1,0 +1,41 @@
+---
+title: "Connect and manage integrations"
+sidebarTitle: "Manage integrations"
+description: "Choose the right Pharen settings for a connected service, then connect, verify, or disconnect the account."
+---
+
+Open **Settings → Integrations** to see the accounts and services you’ve connected. The provider picker shows connection options for your workspace and deployment. What you can configure also depends on your permissions.
+
+## Find the right settings
+
+| What you want to connect | Guide |
+| --- | --- |
+| Gmail, Outlook, or a custom mail server for sending and receiving | [Connect a mailbox](/mail/connect) |
+| A calendar or calendar feed | [Choose a calendar source](/calendar/sources) |
+| Your organization’s sign-in provider | [Set up workspace SSO](/admin/workspace-sso) |
+| A service or MCP server for an agent to use | [Set up agent knowledge and tools](/agents/knowledge-and-tools) |
+| An external MCP client that should connect to Pharen | [Connect to the Pharen MCP server](/api-reference/mcp) |
+
+## Add a provider connection
+
+<Steps>
+  <Step title="Open the provider picker">
+    Choose **Add integration**. Select the service and review the connection options shown for it.
+  </Step>
+  <Step title="Authorize access">
+    If the provider opens a sign-in window, check the account and requested permissions before approving. If Pharen offers an access token or client credentials, use the credentials from that provider in the designated fields.
+  </Step>
+  <Step title="Check the connected account">
+    Return to **Integrations** and confirm the provider and account shown. Then open the agent, workflow, or feature that will use the connection and verify the intended account is available there.
+  </Step>
+</Steps>
+
+## Reconnect or disconnect
+
+If credentials expire or the provider withdraws access, open the provider in the picker and authorize again or replace the credential where that option is available. If your provider’s connection method is unavailable, ask your workspace administrator to check its configuration.
+
+To remove a connected account, locate the account in **Integrations** and select **Disconnect**. If a workflow or agent relied on it, open that workflow or agent and update its connection before running it again. If you also need to remove approval at the provider, check the provider’s list of authorized apps.
+
+<Card title="Get help with a connection" icon="circle-question" href="/help/contact-support">
+  Send support the provider name, the step that failed, and the error message.
+</Card>

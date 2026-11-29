@@ -1,0 +1,32 @@
+---
+title: "Create and test your first agent"
+sidebarTitle: "First agent"
+description: "Create an agent in the right team, give it instructions, and review its response in the test chat."
+---
+
+Set up an agent for a task you want to repeat. Give it instructions and selected sources, then review its runs as needed.
+
+This example requires an active team and permission to create agents there. [Switch teams](/help/switch-workspace) if needed.
+
+<Steps>
+  <Step title="Create an agent">
+    Open **Agents** and select **New Agent**. You can also pick one from **Templates** in the catalog and review its configuration.
+  </Step>
+  <Step title="Give it a name and a task">
+    In **General**, name the agent “Demo access support assistant” and select an available **Model**. In **Instructions**, ask it to summarize the request in one sentence, write one follow-up question, and identify information it is missing.
+  </Step>
+  <Step title="Check the response in the test chat">
+    Wait for the editor to show **Saved**. In the test chat, send “I received the demo access link, but I cannot enter the workspace.” Check that the summary is accurate and the follow-up question helps resolve the issue.
+  </Step>
+</Steps>
+
+If **New Agent** is missing or unavailable, check your team and role. If a model is missing, see [AI model policies](/admin/ai-model-policies).
+
+<CardGroup cols={2}>
+  <Card title="Add knowledge and tools" icon="book-open" href="/agents/knowledge-and-tools">
+    Add the right document, plugin, or tool for the task.
+  </Card>
+  <Card title="Automations and run history" icon="clock" href="/agents/automations-and-runs">
+    Start the agent when an event occurs and review later runs.
+  </Card>
+</CardGroup>

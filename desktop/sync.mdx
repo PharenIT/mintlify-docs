@@ -1,0 +1,43 @@
+---
+title: "Sync Pharen documents with a local folder"
+sidebarTitle: "Desktop sync"
+description: "Connect a workspace to your Mac, check local and cloud status, and recover from sync conflicts."
+keywords: ["desktop sync", "local folder", "Finder", "cloud sync", ".pharen", "conflict copy"]
+---
+
+The desktop app can sync documents from a workspace to a regular folder on your Mac. A local save keeps your edits on this Mac. The cloud status tells you when those edits are available in the workspace.
+
+## Set up a local sync folder
+
+<Steps>
+  <Step title="Open Desktop Sync">
+    In the [Pharen Hub desktop app](/desktop/installation), switch to the workspace you want to connect and open **Settings → Connections → Desktop Sync**.
+  </Step>
+  <Step title="Choose a folder">
+    Select **Choose folder** and pick the local folder where Pharen should store the synced files.
+  </Step>
+  <Step title="Connect the workspace">
+    Turn on **Synchronize this workspace folder**. If a sign-in page opens in your browser, use the same Pharen account and approve the workspace. Return to the desktop app when the connection finishes.
+  </Step>
+  <Step title="Check the first sync">
+    Select **Open folder** to find the files. To verify a change, save a test document, wait for the cloud status to confirm sync, and open the same document in the browser.
+  </Step>
+</Steps>
+
+In the local editor, an unconnected document can stay on your Mac. Once you have connected a workspace, use **Create cloud copy…** in the editor status area to choose where the new cloud copy should go.
+
+## Check pending changes and conflicts
+
+Open **Settings → Desktop Sync** and look under **Files that need syncing**. When you're offline, pending changes wait for the connection to return. If a file shows a failed sync, follow the message and use **Try again** when available.
+
+Pharen keeps conflict copies on your Mac for you to review. Open the copy and compare the changes. If you want to keep a separate cloud copy of a `.pharen` document, use **Create → Import Pharen document** in Space and choose who should have access. Open the cloud copy in the browser before removing your local copy. See [Import and export docs](/space/import-export) for import steps and [Sharing and access](/help/sharing-access) for access options.
+
+<Note>
+  In Pharen Hub v0.1.2, changing the title of a connected document in the local editor can leave the upload waiting for confirmation. Your local file is saved. Keep that copy and open the original document in the browser to check which title reached the cloud. [Pharen Hub v0.1.2 release notes](https://github.com/PharenIT/Public-Assets/releases/tag/v0.1.2)
+</Note>
+
+## Pause or disconnect
+
+- Use **Pause folder sync** to hold transfers for the ordinary local sync folder and keep pending changes. Use **Resume folder sync** when ready.
+- A separately connected **Finder** cloud location downloads files when needed and continues to sync while the ordinary folder is paused.
+- Use **Disconnect desktop from this workspace** when you want to revoke this Mac's access for that workspace. Review the confirmation in the desktop app. The ordinary local folder and cloud files are kept.
