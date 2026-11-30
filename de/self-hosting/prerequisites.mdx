@@ -8,6 +8,8 @@ description: "Prüfe Plattform, Netzwerk, Lizenz, Speicher und Betriebsanforderu
 
 Das Pharen-Hub-Release enthält Linux-Container-Images für `amd64` und `arm64`. Nutze Docker Engine unter Linux oder Docker Desktop auf einem Mac mit Apple Silicon. Du brauchst Docker Compose ab Version 2.24 und die [GitHub CLI](https://cli.github.com/), um den Herkunftsnachweis des Builds zu prüfen.
 
+Der Browser-Assistent benötigt eine lokale Docker Engine ab Version 28 und einen freien Port 8787 auf `127.0.0.1` am Docker-Host.
+
 Nutze einen dedizierten Host. Die folgenden Größen sind Startwerte für ein kleines Team:
 
 | Umgebung | CPU | Arbeitsspeicher | Lokale SSD |
@@ -21,7 +23,7 @@ Datenbankeinträge, Uploads, Container-Images und lokale Backups benötigen zus�
 
 Lade das Laufzeitarchiv und die Prüfsummen aus den [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases) herunter. Für den Release-Download und das Laden der Container-Images brauchst du keinen GitHub-Login. Für den geschäftlichen Produktivbetrieb brauchst du eine bezahlte Lizenz pro Installation. Pharen stellt für Tests 14 Tage gültige Schlüssel aus. Kontaktiere [Pharen](https://pharen.de/en/contact), wenn du einen Lizenzschlüssel benötigst.
 
-Erlaube ausgehendes HTTPS zu `github.com`, `api.github.com`, `ghcr.io` und `billing.pharen.app`. Für Produktion benötigst du außerdem einen DNS-Namen und eingehendes TCP 80/443. Bei einem externen Proxy musst du den Applikationshost auf dessen CIDRs beschränken können.
+Erlaube ausgehendes HTTPS zu `github.com`, `api.github.com`, `raw.githubusercontent.com`, `ghcr.io` und `billing.pharen.app`. Der `web`-Container braucht außerdem HTTPS-Zugriff auf `api.pwnedpasswords.com`, um neue Passwörter zu prüfen, auch beim ersten Admin-Konto. Für Produktion brauchst du einen DNS-Namen und für das mitgelieferte TLS eingehendes TCP 80/443. Bei einem externen Proxy beschränkst du den Applikationshost auf dessen CIDRs.
 
 ## Verantwortung des Betreibers
 

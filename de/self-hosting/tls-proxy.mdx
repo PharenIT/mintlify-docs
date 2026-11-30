@@ -4,12 +4,17 @@ sidebarTitle: "TLS & Proxy"
 description: "Veröffentliche Pharen sicher mit enthaltenem TLS oder einem explizit vertrauenswürdigen externen Proxy."
 ---
 
-Entfernte Installationen benötigen HTTPS. Vor dem Zertifikat liefert öffentliches HTTP nur `/healthz` und ACME-Challenges. Die Anwendung ist per HTTP nur mit einer Loopback-`PHAREN_PUBLIC_URL` erreichbar.
+Entfernte Installationen benötigen HTTPS. Mit dem mitgelieferten TLS liefert öffentliches HTTP vor der Zertifikatsausstellung nur `/healthz` und ACME-Challenges. Für einen Loopback-Test ist die Anwendung per HTTP erreichbar.
 
 Setze `LETSENCRYPT_EMAIL`, richte DNS und TCP 80/443 ein und starte `./pharen tls`.
 
 Der enthaltene Proxy liefert für `/admin/` und geschützte rohe `/media/`-Pfade 404. Direkt erreichbar bleiben nur Avatare, Team-Icons und -Hintergründe, Workspace-Logos und Agent-Avatare. Benutzer laden geschützte Dateien über authentifizierte APIs herunter.
 
-Bei einem externen Proxy darf die Firewall nur dessen Adressen zulassen. Setze `PHAREN_EXTERNAL_PROXY_MODE=true`. Setze `PHAREN_EXTERNAL_PROXY_CIDRS` ausschließlich auf die Container- oder Host-CIDRs dieses Proxys.
+## Externer Proxy
 
-Der enthaltene Proxy validiert die CIDR-Liste. Er vertraut `X-Forwarded-For` und `X-Forwarded-Proto` nur aus diesen Netzen. Er ersetzt Forwarding-Header vor Django. Dieser Modus erlaubt firewall-geschütztes HTTP zwischen den Proxys. Dein öffentlicher Proxy muss HTTPS bereitstellen und WebSocket-Upgrades für `/ws/`, `/webrtc/` und `/kb-ws/` erhalten.
+1. Lade das Release herunter und prüfe es. Erstelle in einem neuen Release-Verzeichnis mit `install -m 600 .env.example .env` eine private Konfiguration. Nutze bei einer bestehenden Installation ihre gespeicherte `.env`.
+2. Setze `PHAREN_EXTERNAL_PROXY_MODE=true` und trage die tatsächlichen Quell-CIDRs des Proxys in `PHAREN_EXTERNAL_PROXY_CIDRS` ein. Setze `PHAREN_BIND_ADDRESS` auf die Adresse, über die der Proxy Pharen erreicht. Wähle freie `HTTP_PORT`- und `HTTPS_PORT`-Werte auf dem Docker-Host und beschränke diese Ports per Firewall auf den Proxy.
+3. Lass den externen Proxy die öffentliche HTTPS-Verbindung annehmen und leite dessen Backend-Verkehr an den konfigurierten HTTP-Port von Pharen weiter. Der öffentliche HTTPS-Port, etwa 8443, ist vom Backend-Port getrennt. Starte `./install.sh --web` im vorbereiteten Release-Verzeichnis. Für die Einrichtung im Terminal oder eine Änderung der bestehenden öffentlichen URL verwende dort `./pharen setup --public-url https://hub.example.com:8443` und starte Pharen danach mit `./install.sh`. Ersetze die Beispieladresse durch deine öffentliche URL.
+4. Prüfe, ob die öffentliche Adresse und ihre Route `/bootstrap` vom Docker-Host aus erreichbar sind. Hole den privaten Link mit `./install.sh --owner-link` ab, falls er noch nicht angezeigt wurde.
+
+Der enthaltene Proxy validiert die CIDR-Liste. Er vertraut `X-Forwarded-For` und `X-Forwarded-Proto` nur aus diesen Netzen. Er ersetzt Forwarding-Header vor Django. Dieser Modus erlaubt firewall-geschütztes HTTP zwischen den Proxys. Erhalte den öffentlichen Host-Header und WebSocket-Upgrades für `/ws/`, `/webrtc/` und `/kb-ws/`. Entferne vom Client gelieferte Header `Forwarded` und `X-Forwarded-*`, bevor du die vertrauenswürdigen Werte setzt.

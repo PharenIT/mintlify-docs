@@ -10,7 +10,7 @@ Lies vor Beginn die Release Notes. Beachte jede Datenbankmigration und Konfigura
 
 Lade das neue Archiv wie im [Schnellstart](/de/self-hosting/quick-start) beschrieben herunter und prüfe es. Halte altes und neues Release-Verzeichnis getrennt.
 
-Das neue Archiv enthält eine Release-spezifische `.env`. Übertrage deine Deployment-Werte und Secrets aus der alten `.env` in diese neue Datei. Bewahre `PHAREN_INSTANCE_ID`, `PHAREN_INSTANCE_SECRET`, `PHAREN_LICENSE_KEY`, Datenbankzugänge, Anwendungs-Secrets, Public URL, E-Mail-, Proxy- und Integrationswerte.
+Erstelle im neuen Verzeichnis mit `install -m 600 .env.example .env` eine private `.env`. Übertrage `PHAREN_INSTANCE_ID`, `PHAREN_INSTANCE_SECRET`, `PHAREN_LICENSE_KEY`, Datenbankzugänge, Anwendungs-Secrets sowie URL, E-Mail-, Proxy- und Integrationswerte. Übernimm `COMPOSE_PROJECT_NAME`, falls gesetzt, damit Docker dieselben Volumes verwendet. Für das Standardprojekt `pharen-hub` kannst du den Wert leer lassen.
 
 Überschreibe diese Release-eigenen Werte in der neuen Datei nicht:
 
@@ -20,21 +20,28 @@ Das neue Archiv enthält eine Release-spezifische `.env`. Übertrage deine Deplo
 - `PHAREN_BUILD_ID`
 - `PHAREN_OFFICIAL_BUILD`
 
-Vergleiche die Dateien vor dem Start:
+Prüfe die Variablennamen, bevor du die neue Version startest. Die Ausgabe enthält keine Werte.
 
 ```bash
-OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vALT
-NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEU
-diff -u "$NEW_RELEASE/.env" "$OLD_RELEASE/.env"
-chmod 600 "$NEW_RELEASE/.env"
-cd "$NEW_RELEASE"
-./pharen doctor
-docker compose --env-file .env -f docker-compose.yml pull
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
-docker compose --env-file .env -f docker-compose.yml images
+(
+  set -eu
+  OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vALT
+  NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEU
+  for release in "$OLD_RELEASE" "$NEW_RELEASE"; do
+    printf '\n%s\n' "$release"
+    names=$(awk -F= '/^[A-Z_][A-Z0-9_]*=/ {print $1}' "$release/.env")
+    printf '%s\n' "$names" | sort
+  done
+  chmod 600 "$NEW_RELEASE/.env"
+  cd "$NEW_RELEASE"
+  ./pharen doctor
+  docker compose --env-file .env -f docker-compose.yml pull
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+  docker compose --env-file .env -f docker-compose.yml images
+)
 ```
 
 Prüfe Login, einen authentifizierten Datei-Download, einen Parser-Upload, Realtime-Zusammenarbeit, Einladungsversand und ein neues verifiziertes Backup. Bewahre das vorige Release und das Pre-Upgrade-Backup auf, bis alle Prüfungen erfolgreich sind.
@@ -43,25 +50,31 @@ Prüfe Login, einen authentifizierten Datei-Download, einen Parser-Upload, Realt
 
 Starte alte Images nicht gegen eine Datenbank, die ein neueres Release verändert hat. Wenn das Upgrade eine Migration ausgeführt hat, stelle das Pre-Upgrade-Backup mit dem passenden vorherigen Release über [Backup wiederherstellen](/de/self-hosting/backups#backup-wiederherstellen) wieder her. Stelle niemals Runtime-Lease-Zustand wieder her.
 
-Wenn die Release Notes bestätigen, dass keine Datenbankmigration lief, stoppe das neue Release und starte das vorherige Verzeichnis:
+Wenn die Release Notes bestätigen, dass keine Datenbankmigration lief, kannst du das vorherige Release wieder starten. Setze `NEW_RELEASE` und `OLD_RELEASE` auf die jeweiligen Verzeichnisse, bevor du den Block ausführst.
 
 ```bash
-cd /opt/pharen/elev8-labs-selfhost-vNEU
-./pharen stop
-cd /opt/pharen/elev8-labs-selfhost-vALT
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
-docker compose --env-file .env -f docker-compose.yml images
+(
+  set -eu
+  OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vALT
+  NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEU
+  cd "$NEW_RELEASE"
+  (cd "$OLD_RELEASE")
+  ./pharen stop
+  cd "$OLD_RELEASE"
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+  docker compose --env-file .env -f docker-compose.yml images
+)
 ```
 
 Wiederhole dieselben Abnahmeprüfungen wie beim Upgrade.
 
 ## Transfer auf einen anderen Host
 
-Erstelle und prüfe auf dem alten Host ein Backup. Stoppe die alte Runtime und halte sie offline. Widerrufe ihre Aktivierung im Kaufportal, damit die Installationszugänge rotieren.
+Erstelle und prüfe auf dem alten Host ein Backup. Stoppe die Runtime und halte das unabhängige Konto-Löschjournal vom Ersatzhost aus erreichbar.
 
-Installiere dieselbe Release-Version auf dem Ersatzhost. Führe `./pharen setup` mit dem rotierten `PHAREN_LICENSE_KEY` aus. Folge den Datenbank- und Media-Schritten unter [Backup wiederherstellen](/de/self-hosting/backups#backup-wiederherstellen). Ersetze die neue `.env` dabei nicht durch `environment.env`. Kopiere niemals Runtime-Lease-Zustand.
+Folge auf dem Ersatzhost [Backup wiederherstellen](/de/self-hosting/backups#backup-wiederherstellen) bis zum erfolgreichen Restore und speichere den neuen Compose-Projektnamen. Widerrufe die alte Aktivierung im Kaufportal. Führe vor dem Start `./pharen setup` mit dem neuen Lizenzschlüssel und der neuen öffentlichen URL aus. Behalte die wiederhergestellte Installationsidentität und die Verschlüsselungsschlüssel.
 
 Starte und prüfe den Ersatzhost, bevor du die alten Datenträger aufbewahrst oder löschst. Ein gestopptes Cold Backup ist erlaubt. Active-Active-Betrieb ist nicht erlaubt.
