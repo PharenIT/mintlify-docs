@@ -4,14 +4,16 @@ sidebarTitle: "Troubleshooting"
 description: "Diagnose setup, lease, parser, proxy, registration, and service failures without exposing secrets."
 ---
 
-Start with:
+Check the configuration, service status and recent logs.
 
 ```bash
 ./pharen doctor
 ./pharen status
-./pharen logs init
-./pharen logs license-agent
+./pharen logs --no-follow --tail 100 init
+./pharen logs --no-follow --tail 100 license-agent
 ```
+
+For a live stream, run `./pharen logs SERVICE` with the service name.
 
 - `installation_runtime_conflict`: another runtime holds the active lease. Stop the clone or complete a portal transfer; do not copy lease state.
 - Billing unavailable: check DNS/TLS egress. A previously signed cache may run only until its grace deadline.

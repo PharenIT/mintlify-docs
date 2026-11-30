@@ -7,9 +7,11 @@ description: "Diagnostiziere Setup-, Lease-, Parser-, Proxy-, Registrierungs- un
 ```bash
 ./pharen doctor
 ./pharen status
-./pharen logs init
-./pharen logs license-agent
+./pharen logs --no-follow --tail 100 init
+./pharen logs --no-follow --tail 100 license-agent
 ```
+
+Für eine laufende Logausgabe verwende `./pharen logs DIENST` mit dem Namen des Dienstes.
 
 - `installation_runtime_conflict`: Eine andere Runtime hält die Lease. Stoppe den Klon oder führe den Portal-Transfer aus. Kopiere keinen Lease-Zustand.
 - Billing nicht erreichbar: Prüfe DNS/TLS-Egress. Ein signierter Cache gilt nur bis zur Grace-Deadline.

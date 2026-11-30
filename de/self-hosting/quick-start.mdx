@@ -1,10 +1,34 @@
 ---
 title: "Self-Hosting Schnellstart"
 sidebarTitle: "Schnellstart"
-description: "Installiere und initialisiere das Digest-gebundene Pharen Hub Release über das Terminal."
+description: "Installiere Pharen Hub mit dem Browser-Assistenten oder dem Terminal-Installer."
 ---
 
-## Release herunterladen
+## Im Browser einrichten
+
+Halte einen [Lizenzschlüssel und einen unterstützten Docker-Host](/de/self-hosting/prerequisites) bereit. Führe den Befehl in einem beschreibbaren Verzeichnis auf dem Host aus.
+
+```sh
+( installer=$(mktemp) && trap 'rm -f "$installer"' 0 && curl --disable -fsSL --proto '=https' --proto-redir '=https' https://raw.githubusercontent.com/PharenIT/Pharen-Hub/main/get-pharen.sh -o "$installer" && sh "$installer" )
+```
+
+Der Befehl prüft das aktuelle stabile Laufzeitarchiv und entpackt es nach `./pharen`. Wenn du eine bestimmte veröffentlichte Version installieren willst, ändere den letzten Befehl zu `sh "$installer" vX.Y.Z`.
+
+1. Öffne den privaten Konfigurationslink, sobald der Assistent bereit ist. Gib deinen Lizenzschlüssel ein. Für einen lokalen Test behältst du `http://127.0.0.1:8080` bei. Für öffentlichen Zugriff gibst du eine HTTPS-Adresse und beide Cloudflare-Turnstile-Schlüssel ein. Für einen anderen öffentlichen Port als 443 [bereite den externen Proxy und die Release-Konfiguration vor](/de/self-hosting/tls-proxy#externer-proxy), bevor du den Assistenten startest.
+2. Speichere die Konfiguration und wechsle zurück ins Terminal. Dort lädt der Installer die Images und prüft, ob die Dienste laufen. Wenn du das Formular vor dem Speichern neu lädst, öffne den privaten Link erneut aus dem Terminal. Er läuft nach 15 Minuten ab. Falls der Start scheitert, behebe den Fehler und führe den angezeigten Wiederholungsbefehl im Ausgangsverzeichnis aus.
+3. Öffne den separaten privaten Admin-Link aus dem Terminal, sobald Pharen erreichbar ist. Richte für öffentlichen Zugriff [HTTPS](/de/self-hosting/tls-proxy) ein. Wenn der Installer schon beendet ist, ruf den Link im Release-Verzeichnis mit `./install.sh --owner-link` ab. Richte vor Backups oder Upgrades das unabhängige Konto-Löschjournal aus `docs/ERASURE_JOURNAL.md` ein.
+
+Wenn der Testport belegt ist, gib ihn frei oder wähle im Release-Verzeichnis mit `./pharen setup --public-url http://127.0.0.1:8081` einen anderen Port. Ersetze `8081` durch einen freien Port und drücke bei der Lizenzabfrage Enter, um den gespeicherten Schlüssel zu behalten.
+
+Führe für einen entfernten Docker-Host den SSH-Befehl auf deinem Rechner aus und starte den Installer in der entfernten Shell. Halte den lokalen Port `8787` für den Einrichtungsassistenten und den lokalen Port `8080` zum Öffnen von Pharen während eines Tests frei.
+
+```sh
+ssh -o ExitOnForwardFailure=yes -L 127.0.0.1:8787:127.0.0.1:8787 -L 127.0.0.1:8080:127.0.0.1:8080 user@server
+```
+
+Wenn du den Testport änderst, ersetze beide Vorkommen von `8080` im SSH-Befehl und verbinde dich erneut.
+
+## Release für die manuelle Einrichtung herunterladen
 
 Öffne die [Pharen Hub Releases](https://github.com/PharenIT/Pharen-Hub/releases) und wähle ein stabiles Release mit Laufzeitarchiv. Lade `elev8-labs-selfhost-vX.Y.Z.tar.gz` und `release-assets-SHA256SUMS` aus demselben Release herunter. Für die Einrichtung benötigst du eine [Produktions- oder Testlizenz](/de/self-hosting/prerequisites#zugriff-und-netzwerk).
 

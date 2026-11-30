@@ -1,62 +1,74 @@
 ---
 title: "Backups and restore preparation"
 sidebarTitle: "Backups"
-description: "Create consistent, checksummed backups without copying runtime lease state."
+description: "Create consistent, checksummed backups and restore them with the account-deletion journal."
 ---
 
 ## Create and verify a backup
 
-Choose a directory on encrypted storage:
+Configure the independent account-deletion journal using `docs/ERASURE_JOURNAL.md` in the release. The backup checks that it can reach the journal before pausing writers.
 
 ```bash
 ./pharen backup /encrypted/backup-target
-BACKUP_DIRECTORY=/encrypted/backup-target/pharen-YYYYMMDDTHHMMSSZ
-(cd "$BACKUP_DIRECTORY" && sha256sum -c SHA256SUMS)
-test -s "$BACKUP_DIRECTORY/postgres.sql"
-tar -tzf "$BACKUP_DIRECTORY/media.tar.gz" >/dev/null
 ```
 
-The command applies `umask 077` and pauses application writers. It dumps PostgreSQL and archives media and `.env`. It excludes runtime lease state. A trap restarts services if the backup succeeds or fails.
+Set `BACKUP_DIRECTORY` to the directory printed by the backup command. The block uses `sha256sum` when available and `shasum -a 256` on macOS.
 
-Copy the verified directory to encrypted off-site storage. Test this procedure on a schedule that matches your recovery requirements.
+```bash
+(
+  set -eu
+  BACKUP_DIRECTORY=/encrypted/backup-target/pharen-YYYYMMDDTHHMMSSZ
+  cd "$BACKUP_DIRECTORY"
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum -c SHA256SUMS
+  else
+    shasum -a 256 -c SHA256SUMS
+  fi
+  test -s postgres.dump
+  test -s journal.json
+  tar -tzf media.tar.gz >/dev/null
+)
+```
+
+The backup also contains your private `.env` in `environment.env`. Store the verified directory on encrypted storage and keep an encrypted off-site copy. Runtime lease state is excluded.
+
+A hard stop or a failed writer restart can leave a stopped backup lock container named `pharen-backup-lock-PROJECT`, where `PROJECT` is the effective Compose project name.
+
+1. On the same Docker daemon, confirm that no backup is still running. Check writer state with `./pharen status` and restart only writers paused by the interrupted backup.
+2. Run `docker container ls -a --filter label=com.pharen.selfhost.backup-lock` to identify the stopped lock for this project.
+3. Run `docker container rm -v LOCK_CONTAINER_NAME` with the exact name of that container, then retry the backup.
 
 ## Restore a backup
 
-Restore with the same release version that created the backup. Upgrade only after that release starts successfully. Keep the failed original runtime offline until recovery is accepted.
-
-<Warning>
-  The following commands replace the selected installation's database and media. Confirm the release directory and `BACKUP_DIRECTORY` before you continue.
-</Warning>
+Keep the source instance stopped and the independent journal reachable. Verify and extract the same release that created the backup into a fresh directory. Run the block from that directory. Set `BACKUP_DIRECTORY` to your backup and choose an unused Docker Compose project with no containers or volumes.
 
 ```bash
-cd /opt/pharen/elev8-labs-selfhost-vX.Y.Z
-BACKUP_DIRECTORY=/encrypted/backup-target/pharen-YYYYMMDDTHHMMSSZ
-(cd "$BACKUP_DIRECTORY" && sha256sum -c SHA256SUMS)
-
-./pharen stop
-install -m 600 "$BACKUP_DIRECTORY/environment.env" .env
-
-docker compose --env-file .env -f docker-compose.yml up -d postgres
-until docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'pg_isready -U "$POSTGRES_USER" -d postgres'; do sleep 2; done
-docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'dropdb --if-exists -U "$POSTGRES_USER" "$POSTGRES_DB"; createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
-docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" "$POSTGRES_DB"' \
-  < "$BACKUP_DIRECTORY/postgres.sql"
-
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  -v "$BACKUP_DIRECTORY:/backup:ro" --entrypoint sh init \
-  -ec 'find /app/media -mindepth 1 -delete; tar -C /app -xzf /backup/media.tar.gz'
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  --entrypoint sh redis -ec 'find /data -mindepth 1 -delete'
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  --entrypoint sh init -ec 'find /var/lib/pharen-license -mindepth 1 -delete'
-
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
+(
+  set -eu
+  BACKUP_DIRECTORY=/encrypted/backup-target/pharen-YYYYMMDDTHHMMSSZ
+  (
+    cd "$BACKUP_DIRECTORY"
+    if command -v sha256sum >/dev/null 2>&1; then
+      sha256sum -c SHA256SUMS
+    else
+      shasum -a 256 -c SHA256SUMS
+    fi
+  )
+  install -m 600 "$BACKUP_DIRECTORY/environment.env" .env
+  COMPOSE_PROJECT_NAME=pharen-recovery ./pharen restore "$BACKUP_DIRECTORY"
+)
 ```
 
-Confirm login, an authenticated file download, a parser upload, realtime collaboration, and invitation delivery. Create and verify a new backup before you declare recovery complete. Never restore or copy the `license_state` volume.
+When the restore succeeds, set `COMPOSE_PROJECT_NAME=pharen-recovery` in the restored `.env`, using the name chosen above. If your shell exports `COMPOSE_PROJECT_NAME`, unset the shell variable so Compose uses the saved name. For a host move, follow the [transfer procedure](/self-hosting/upgrade-rollback#transfer-to-another-host) before starting the instance.
+
+```bash
+(
+  set -eu
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+)
+```
+
+Verify login, an authenticated file download, a parser upload, realtime collaboration, and invitation delivery. Create and verify a fresh backup. The restore replays account deletions before the application can start.

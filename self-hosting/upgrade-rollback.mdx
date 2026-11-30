@@ -10,7 +10,7 @@ Read the release notes before you begin. Note every database migration and confi
 
 Download and verify the new archive as described in [Quick start](/self-hosting/quick-start). Keep the old and new release directories separate.
 
-The new archive contains a release-specific `.env`. Copy your deployment values and secrets from the old `.env` into that new file. Preserve `PHAREN_INSTANCE_ID`, `PHAREN_INSTANCE_SECRET`, `PHAREN_LICENSE_KEY`, database credentials, application secrets, public URL, email, proxy, and integration settings.
+In the new directory, run `install -m 600 .env.example .env` to create a private `.env`. Copy `PHAREN_INSTANCE_ID`, `PHAREN_INSTANCE_SECRET`, `PHAREN_LICENSE_KEY`, database credentials, application secrets, public URL, email, proxy, and integration settings. Preserve `COMPOSE_PROJECT_NAME` if set so Docker reuses the same volumes. For the default `pharen-hub` project, you can leave it unset.
 
 Do not overwrite these release-owned values in the new file:
 
@@ -20,21 +20,28 @@ Do not overwrite these release-owned values in the new file:
 - `PHAREN_BUILD_ID`
 - `PHAREN_OFFICIAL_BUILD`
 
-Review the files side by side before starting:
+Check the variable names before starting the new release. The output omits values.
 
 ```bash
-OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vOLD
-NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEW
-diff -u "$NEW_RELEASE/.env" "$OLD_RELEASE/.env"
-chmod 600 "$NEW_RELEASE/.env"
-cd "$NEW_RELEASE"
-./pharen doctor
-docker compose --env-file .env -f docker-compose.yml pull
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
-docker compose --env-file .env -f docker-compose.yml images
+(
+  set -eu
+  OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vOLD
+  NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEW
+  for release in "$OLD_RELEASE" "$NEW_RELEASE"; do
+    printf '\n%s\n' "$release"
+    names=$(awk -F= '/^[A-Z_][A-Z0-9_]*=/ {print $1}' "$release/.env")
+    printf '%s\n' "$names" | sort
+  done
+  chmod 600 "$NEW_RELEASE/.env"
+  cd "$NEW_RELEASE"
+  ./pharen doctor
+  docker compose --env-file .env -f docker-compose.yml pull
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+  docker compose --env-file .env -f docker-compose.yml images
+)
 ```
 
 Confirm login, an authenticated file download, a parser upload, realtime collaboration, invitation delivery, and a fresh verified backup. Keep the previous release directory and pre-upgrade backup until every check passes.
@@ -43,25 +50,31 @@ Confirm login, an authenticated file download, a parser upload, realtime collabo
 
 Do not start old images against a database changed by a newer release. If the upgrade ran a migration, restore the pre-upgrade backup with its matching previous release by following [Restore a backup](/self-hosting/backups#restore-a-backup). Never restore runtime lease state.
 
-If the release notes confirm that no database migration ran, stop the new release and start the previous directory:
+If the release notes confirm that no database migration ran, you can restart the previous release. Set `NEW_RELEASE` and `OLD_RELEASE` to the corresponding directories before running this block.
 
 ```bash
-cd /opt/pharen/elev8-labs-selfhost-vNEW
-./pharen stop
-cd /opt/pharen/elev8-labs-selfhost-vOLD
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
-docker compose --env-file .env -f docker-compose.yml images
+(
+  set -eu
+  OLD_RELEASE=/opt/pharen/elev8-labs-selfhost-vOLD
+  NEW_RELEASE=/opt/pharen/elev8-labs-selfhost-vNEW
+  cd "$NEW_RELEASE"
+  (cd "$OLD_RELEASE")
+  ./pharen stop
+  cd "$OLD_RELEASE"
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+  docker compose --env-file .env -f docker-compose.yml images
+)
 ```
 
 Repeat the same acceptance checks used for the upgrade.
 
 ## Transfer to another host
 
-Create and verify a backup on the old host. Stop the old runtime and keep it offline. Revoke its activation in the purchase portal to rotate the installation credential.
+Create and verify a backup on the old host. Stop the runtime and keep the independent account-deletion journal reachable from the replacement host.
 
-Install the same release version on the replacement host. Run `./pharen setup` with the rotated `PHAREN_LICENSE_KEY`. Follow the database and media commands in [Restore a backup](/self-hosting/backups#restore-a-backup), but do not replace the new host's `.env` with `environment.env`. Never copy runtime lease state.
+Follow [Restore a backup](/self-hosting/backups#restore-a-backup) on the replacement host through the successful restore and save the new Compose project name. Revoke the old activation in the purchase portal. Before starting, run `./pharen setup` with the replacement license key and public URL. Preserve the restored installation identity and encryption keys.
 
 Start and verify the replacement host before retaining or destroying the old disks. One stopped cold backup is permitted. Active-active operation is not.

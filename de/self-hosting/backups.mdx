@@ -1,62 +1,74 @@
 ---
 title: "Backups und Restore-Vorbereitung"
 sidebarTitle: "Backups"
-description: "Erzeuge konsistente, geprüfte Backups ohne Runtime-Lease-Zustand."
+description: "Erstelle konsistente, geprüfte Backups und stelle sie mit dem Konto-Löschjournal wieder her."
 ---
 
 ## Backup erstellen und prüfen
 
-Wähle ein Verzeichnis auf verschlüsseltem Speicher:
+Richte das unabhängige Konto-Löschjournal nach `docs/ERASURE_JOURNAL.md` im Release ein. Der Backup-Befehl prüft vor dem Pausieren schreibender Dienste, ob das Journal erreichbar ist.
 
 ```bash
 ./pharen backup /verschluesseltes/backup-ziel
-BACKUP_DIRECTORY=/verschluesseltes/backup-ziel/pharen-YYYYMMDDTHHMMSSZ
-(cd "$BACKUP_DIRECTORY" && sha256sum -c SHA256SUMS)
-test -s "$BACKUP_DIRECTORY/postgres.sql"
-tar -tzf "$BACKUP_DIRECTORY/media.tar.gz" >/dev/null
 ```
 
-Der Befehl setzt `umask 077` und pausiert schreibende Services. Er sichert PostgreSQL, Media und `.env`. Er schließt den Runtime-Lease-Zustand aus. Ein Trap startet die Services nach Erfolg oder Fehler neu.
+Setze `BACKUP_DIRECTORY` auf das Verzeichnis, das der Backup-Befehl ausgegeben hat. Der Block verwendet `sha256sum`, wenn es verfügbar ist, und unter macOS `shasum -a 256`.
 
-Kopiere das geprüfte Verzeichnis auf verschlüsselten Offsite-Speicher. Teste dieses Verfahren regelmäßig entsprechend deinen Wiederherstellungszielen.
+```bash
+(
+  set -eu
+  BACKUP_DIRECTORY=/verschluesseltes/backup-ziel/pharen-YYYYMMDDTHHMMSSZ
+  cd "$BACKUP_DIRECTORY"
+  if command -v sha256sum >/dev/null 2>&1; then
+    sha256sum -c SHA256SUMS
+  else
+    shasum -a 256 -c SHA256SUMS
+  fi
+  test -s postgres.dump
+  test -s journal.json
+  tar -tzf media.tar.gz >/dev/null
+)
+```
+
+Das Backup enthält außerdem deine private `.env` als `environment.env`. Bewahre das geprüfte Verzeichnis auf verschlüsseltem Speicher auf und halte eine verschlüsselte Offsite-Kopie vor. Der Runtime-Lease-Zustand ist ausgeschlossen.
+
+Ein hart abgebrochenes Backup oder ein fehlgeschlagener Neustart der schreibenden Dienste kann einen gestoppten Sperrcontainer namens `pharen-backup-lock-PROJEKT` hinterlassen. `PROJEKT` steht für den effektiven Compose-Projektnamen.
+
+1. Stelle auf demselben Docker-Daemon sicher, dass kein Backup mehr läuft. Prüfe die schreibenden Dienste mit `./pharen status` und starte nur die Dienste neu, die das abgebrochene Backup pausiert hatte.
+2. Ermittle den gestoppten Sperrcontainer für dieses Projekt mit `docker container ls -a --filter label=com.pharen.selfhost.backup-lock`.
+3. Setze den genauen Namen dieses Containers in `docker container rm -v SPERRCONTAINERNAME` ein und versuche das Backup erneut.
 
 ## Backup wiederherstellen
 
-Stelle ein Backup zuerst mit derselben Release-Version wieder her, mit der es erzeugt wurde. Führe ein Upgrade erst nach erfolgreichem Start dieser Version aus. Halte die ausgefallene ursprüngliche Runtime offline, bis du die Wiederherstellung abgenommen hast.
-
-<Warning>
-  Die folgenden Befehle ersetzen Datenbank und Media der gewählten Installation. Prüfe Release-Verzeichnis und `BACKUP_DIRECTORY`, bevor du fortfährst.
-</Warning>
+Halte die ursprüngliche Instanz gestoppt und das unabhängige Journal erreichbar. Prüfe und entpacke dasselbe Release, das das Backup erstellt hat, in einem neuen Verzeichnis. Führe den Block dort aus. Trage den Pfad zum Backup als `BACKUP_DIRECTORY` ein und wähle ein unbenutztes Docker-Compose-Projekt ohne Container und Volumes.
 
 ```bash
-cd /opt/pharen/elev8-labs-selfhost-vX.Y.Z
-BACKUP_DIRECTORY=/verschluesseltes/backup-ziel/pharen-YYYYMMDDTHHMMSSZ
-(cd "$BACKUP_DIRECTORY" && sha256sum -c SHA256SUMS)
-
-./pharen stop
-install -m 600 "$BACKUP_DIRECTORY/environment.env" .env
-
-docker compose --env-file .env -f docker-compose.yml up -d postgres
-until docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'pg_isready -U "$POSTGRES_USER" -d postgres'; do sleep 2; done
-docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'dropdb --if-exists -U "$POSTGRES_USER" "$POSTGRES_DB"; createdb -U "$POSTGRES_USER" "$POSTGRES_DB"'
-docker compose --env-file .env -f docker-compose.yml exec -T postgres \
-  sh -ec 'psql -v ON_ERROR_STOP=1 -U "$POSTGRES_USER" "$POSTGRES_DB"' \
-  < "$BACKUP_DIRECTORY/postgres.sql"
-
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  -v "$BACKUP_DIRECTORY:/backup:ro" --entrypoint sh init \
-  -ec 'find /app/media -mindepth 1 -delete; tar -C /app -xzf /backup/media.tar.gz'
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  --entrypoint sh redis -ec 'find /data -mindepth 1 -delete'
-docker compose --env-file .env -f docker-compose.yml run --rm --no-deps -T \
-  --entrypoint sh init -ec 'find /var/lib/pharen-license -mindepth 1 -delete'
-
-./pharen start
-./pharen status
-./pharen logs init
-./pharen logs license-agent
+(
+  set -eu
+  BACKUP_DIRECTORY=/verschluesseltes/backup-ziel/pharen-YYYYMMDDTHHMMSSZ
+  (
+    cd "$BACKUP_DIRECTORY"
+    if command -v sha256sum >/dev/null 2>&1; then
+      sha256sum -c SHA256SUMS
+    else
+      shasum -a 256 -c SHA256SUMS
+    fi
+  )
+  install -m 600 "$BACKUP_DIRECTORY/environment.env" .env
+  COMPOSE_PROJECT_NAME=pharen-recovery ./pharen restore "$BACKUP_DIRECTORY"
+)
 ```
 
-Prüfe Login, einen authentifizierten Datei-Download, einen Parser-Upload, Realtime-Zusammenarbeit und den Versand einer Einladung. Erstelle und prüfe ein neues Backup, bevor du die Wiederherstellung abschließt. Stelle das Volume `license_state` niemals wieder her und kopiere es nicht.
+Trage nach erfolgreichem Restore den gewählten Projektnamen als `COMPOSE_PROJECT_NAME=pharen-recovery` in die wiederhergestellte `.env` ein. Falls deine Shell `COMPOSE_PROJECT_NAME` exportiert, entferne die Shell-Variable, damit Compose den gespeicherten Namen verwendet. Bei einem Hostwechsel folge vor dem Start der [Transfer-Anleitung](/de/self-hosting/upgrade-rollback#transfer-auf-einen-anderen-host).
+
+```bash
+(
+  set -eu
+  ./pharen start
+  ./pharen status
+  ./pharen logs --no-follow --tail 100 init
+  ./pharen logs --no-follow --tail 100 license-agent
+)
+```
+
+Prüfe Login, einen authentifizierten Datei-Download, einen Parser-Upload, Realtime-Zusammenarbeit und den Versand einer Einladung. Erstelle und prüfe ein neues Backup. Der Restore spielt Kontolöschungen nach, bevor die Anwendung starten kann.
