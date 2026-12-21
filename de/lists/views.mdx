@@ -1,11 +1,40 @@
 ---
-title: "Tabellen-, Kanban- und Kalenderansichten für Listen"
+title: "Listenansichten erstellen und speichern"
 sidebarTitle: "Ansichten"
-description: "Wechsle in Pharen Hub Listen zwischen Tabelle, Kanban und Kalender und filtere, sortiere und gruppiere Datensätze passend zum Workflow jedes Teams."
+description: "Zeige dieselben Listeneinträge als Tabelle, Kanban-Board, Kalender oder Gantt-Diagramm an."
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Mit Ansichten kannst du dieselben Einträge für unterschiedliche Aufgaben nutzen. In einem Redaktionsplan kannst du Beiträge in einer Tabelle bearbeiten, auf einem Kanban-Board nach Status gruppieren und Veröffentlichungstage im Kalender sehen.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/lists/views).
-</Note>
+## Einen Ansichtstyp wählen
+
+| Ansicht | Geeignet für | Benötigte Felder |
+| --- | --- | --- |
+| **Tabelle** | Einträge nebeneinander bearbeiten und mit Filtern und Sortierung finden. | Keine besonderen Felder. |
+| **Kanban** | Karten nach Status gruppieren, etwa „Entwurf“, „In Prüfung“ und „Veröffentlicht“. | Ein Feld vom Typ **Auswahl** mit deinen Statusoptionen. |
+| **Kalender** | Einträge nach Tagen anzeigen, etwa geplante Veröffentlichungen. | Ein Feld vom Typ **Datum** für den Beginn und bei Bedarf ein Enddatumsfeld. Für einen einzelnen Tag kannst du das Veröffentlichungsdatum als Beginn wählen. |
+| **Gantt** | Zeiträume und ihre Überschneidungen auf einer Zeitleiste sehen. | Zwei Felder vom Typ **Datum** für Beginn und Ende des Zeitraums. |
+
+Falls du bei der Einrichtung ein Feld vermisst, [lege zuerst ein Feld](/de/lists/fields) mit dem passenden Typ an.
+
+## Eine Ansicht hinzufügen
+
+<Steps>
+  <Step title="Ansichtsauswahl öffnen">
+    Wähle den Namen der aktuellen Ansicht oberhalb der Liste und dann **Neue Ansicht erstellen**.
+  </Step>
+  <Step title="Typ und Felder auswählen">
+    Gib einen Namen wie „Veröffentlichungstermine“ ein, wähle **Kalender** und ordne dein Veröffentlichungsdatum als **Startdatum-Feld** zu. Der Typ steht nach dem Erstellen der Ansicht fest.
+  </Step>
+  <Step title="Ansicht erstellen">
+    Wähle **Ansicht erstellen**. Über die Ansichtsauswahl kannst du zwischen den Ansichten der Liste wechseln.
+  </Step>
+</Steps>
+
+## Eine gefilterte Ansicht speichern
+
+Setze in der Tabelle einen Filter, etwa **Status** ist **In Prüfung**. Wenn **Ansicht geändert** erscheint, kannst du die aktuelle Ansicht über **Speichern** aktualisieren, sofern die Option angeboten wird. Für eine eigene Ansicht mit diesem Filter wähle **Als neue Ansicht**, gib einen Namen ein und wähle **Ansicht speichern**. Mit der Suche und **Sortieren** findest und prüfst du Einträge während der Arbeit.
+
+Damit sich die gewünschte Ansicht beim Öffnen der Liste zuerst zeigt, aktiviere beim Erstellen **Standardansicht** oder wähle später in den Bedienelementen der Ansicht **Als Standard festlegen**.
+
+Wie du Kalender im Hub-Bereich **Kalender** verbindest, erfährst du unter [Kalenderquellen](/de/calendar/sources).

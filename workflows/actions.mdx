@@ -1,9 +1,23 @@
 ---
-title: "Build workflow actions step by step"
+title: "Configure actions and data in a workflow"
 sidebarTitle: "Actions"
-description: "Add and configure actions that update records, send messages, call APIs, or run AI agents as part of a Pharen Hub workflow automation."
+description: "Add an action node, choose its inputs, and check its output in a test run."
 ---
 
-<Note>
-  Placeholder — content coming soon.
-</Note>
+An action uses data from the trigger or a previous node. Depending on the action, it can read or change data. Before testing, identify the list, connection, or resource the action will use.
+
+<Steps>
+  <Step title="Add and connect a node">
+    Open your [test workflow](/workflows/overview) and add a node after the trigger. Search for **List Action** and check that the trigger connects to the action on the canvas.
+  </Step>
+  <Step title="Set the inputs">
+    To read data, choose **Get Row(s)** and the “Support requests” list. For a fixed sample record, select “Demo access” under **Row**. If a field should use data from a previous step, choose an output made available by the editor. Check the expected field type.
+  </Step>
+  <Step title="Run with sample data">
+    Check the required fields marked in the editor. Run the workflow with your sample data and compare the action node's **Inputs** and **Outputs** under [**Runs**](/workflows/runs).
+  </Step>
+</Steps>
+
+## Check read and write actions
+
+Test write actions on a record set aside for testing and verify the result in the [list view](/lists/views). For a connected service, use the intended account and check its permissions in [Integrations](/integrations/overview). If a field is unexpectedly empty, start with the preceding node's output and check which field receives that value.

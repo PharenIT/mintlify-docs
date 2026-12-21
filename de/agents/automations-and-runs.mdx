@@ -1,0 +1,24 @@
+---
+title: "Agenten-Automationen einrichten und Läufe prüfen"
+sidebarTitle: "Automationen und Historie"
+description: "Lass einen Agenten auf ein Ereignis reagieren und prüfe das Ergebnis in seiner Historie."
+keywords: ["Agent läuft nicht", "Agentenlauf fehlgeschlagen", "Agenten-Automation", "Mail-Auslöser"]
+---
+
+Richte eine Automation ein, wenn dein Agent bei einem bestimmten Ereignis starten soll. Du brauchst einen gespeicherten Agenten im aktiven Team und Zugriff auf den Workflow und die Quelle des Ereignisses.
+
+<Steps>
+  <Step title="Ereignis und Aufgabe auswählen">
+    Öffne den Agenten und wähle **Automationen → Ereignis hinzufügen**. Für einen Test eignet sich ein neuer Eintrag in der Liste „Support-Anfragen“. Gib dem Agenten die Aufgabe, den Titel des Eintrags zusammenzufassen.
+  </Step>
+  <Step title="Einrichtung im Workflow abschließen">
+    Wähle **Weiter einrichten**. Prüfe in Workflows den Auslöser, die Liste und die Filter. Wenn du ein E-Mail-Ereignis für den Agenten auswählst, verbinde das benötigte Konto zuerst in Pharen Mail und wähle das passende Postfach. Prüfe den Workflow, bevor du ihn veröffentlichst.
+  </Step>
+  <Step title="Ereignis testen und Lauf öffnen">
+    Lege einen passenden Testeintrag wie „Demo-Zugang“ an. Öffne **Historie** beim Agenten und prüfe den zugehörigen Lauf. Unter **Läufe** im Workflow kannst du zusätzlich prüfen, ob der Auslöser und der Agentenschritt erreicht wurden.
+  </Step>
+</Steps>
+
+## Wenn kein Lauf erscheint
+
+Prüfe zuerst den Status unter **Automationen** und den Auslöser im Workflow. **Einrichtung nötig** weist auf einen noch offenen Schritt hin. Ist der Workflow live, prüfe Quelle, Team, Filter und den Zugang zur Verbindung. Ist der Lauf vorhanden und fehlgeschlagen, öffne die Ausführungsdetails und prüfe den ersten fehlerhaften Schritt. [Workflow-Läufe und Fehler prüfen](/de/workflows/runs)

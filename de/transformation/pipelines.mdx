@@ -1,11 +1,13 @@
 ---
-title: "Daten-Pipelines in Pharen Hub Schritt für Schritt bauen"
-sidebarTitle: "Pipelines"
-description: "Plane Pharen Hub Transformation-Pipelines, die Quelldaten laden, in Schritten bereinigen und zusammenführen und Ergebnisse in Listen zurückschreiben."
+title: "Daten mit Workflows verarbeiten"
+sidebarTitle: "Datenabläufe mit Workflows"
+description: "Bereite eine Testliste vor und prüfe die Verarbeitung eines Eintrags im Workflow."
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Beginne mit einem Testeintrag, dessen Ergebnis du in den Workflow-Läufen kontrollieren kannst. Zum Beispiel liest ein Ablauf den Eintrag „Demo-Zugang“ aus der Liste „Support-Anfragen“.
 
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/transformation/pipelines).
-</Note>
+1. Lege die Testliste und die nötigen [Felder](/de/lists/fields) an. Über [Ansichten](/de/lists/views) findest du den Testeintrag wieder.
+2. Wähle einen [Trigger](/de/workflows/triggers) und konfiguriere die [Aktion](/de/workflows/actions). Lege fest, welche Quelle gelesen und welche Daten gegebenenfalls geändert werden sollen.
+3. Kontrolliere Eingaben und Ausgaben unter [Läufe](/de/workflows/runs). Vergleiche das Ergebnis mit der Testliste, bevor du echte Daten verwendest.
+
+Wenn du Quellen als Material für mehrere Gespräche verwenden willst, [verknüpfe sie mit dem Projektkontext](/de/projects/context).

@@ -1,0 +1,39 @@
+---
+title: "Pharen auf macOS installieren und aktualisieren"
+sidebarTitle: "Installation und Updates"
+description: "Wähle den passenden Pharen-Hub-Installer für deinen Mac und aktualisiere deine bestehende Installation."
+keywords: ["macOS", "Desktop", "Apple Silicon", "Intel", "DMG", "Update"]
+---
+
+Mit Pharen Hub auf dem Mac kannst du lokale Pharen-Dokumente bearbeiten und [mit deinem Workspace synchronisieren](/de/desktop/sync).
+
+## Pharen Hub installieren
+
+<Steps>
+  <Step title="Chip deines Macs prüfen">
+    Öffne **Apple-Menü → Über diesen Mac**. Bei einem Apple-Chip wählst du den Installer für **Apple Silicon** mit der Endung `mac-arm64.dmg`. Bei einem Intel-Prozessor wählst du den Installer für **Intel** mit der Endung `mac-x64.dmg`.
+  </Step>
+  <Step title="Installer laden und öffnen">
+    Lade die passende DMG unter **Assets** im [aktuellen Pharen-Hub-Release](https://github.com/PharenIT/Public-Assets/releases/latest) herunter. Die veröffentlichten macOS-Installer sind signiert und von Apple notarisiert. Öffne die DMG und ziehe **Pharen Hub Desktop** in den Ordner **Programme**.
+  </Step>
+  <Step title="Pharen öffnen und anmelden">
+    Starte **Pharen Hub Desktop** aus **Programme** und verwende das Konto für deinen Workspace. Falls sich die Anmeldung im Browser öffnet, kehre danach zur Desktop-App zurück.
+  </Step>
+</Steps>
+
+## Pharen Hub aktualisieren
+
+Wähle in der App **Hilfe → Nach Updates suchen**. Wenn ein Update verfügbar ist, bestätige den Download und anschließend den Neustart, sobald du bereit bist. Falls du die App mit einer neuen DMG ersetzt, behalte dein bisheriges Pharen-Profil und deinen Sync-Ordner, damit du deine lokalen Dateien weiterverwenden kannst. [Hinweise zum aktuellen Pharen-Hub-Release](https://github.com/PharenIT/Public-Assets/releases/latest)
+
+<Note>
+  Falls macOS nach der Installation oder dem Update noch eine ältere Pharen-Finder-Erweiterung geladen hat, starte deinen Mac neu, bevor du den Finder-Cloud-Ort verwendest. Der normale lokale Sync-Ordner arbeitet separat. [Pharen-Hub-Release v0.1.2](https://github.com/PharenIT/Public-Assets/releases/tag/v0.1.2)
+</Note>
+
+<CardGroup cols={2}>
+  <Card title="Sync-Ordner einrichten" icon="folder" href="/de/desktop/sync">
+    Verbinde einen Workspace und prüfe, wann Änderungen in der Cloud ankommen.
+  </Card>
+  <Card title="Anmeldeprobleme lösen" icon="key" href="/de/help/sign-in">
+    Prüfe dein Konto, die Firmenanmeldung oder den Zwei-Faktor-Code.
+  </Card>
+</CardGroup>

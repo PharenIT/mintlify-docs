@@ -1,36 +1,50 @@
 ---
-title: "Pharen Hub REST API-Referenz: Base URL und Authentifizierung"
+title: "Einstieg in die Pharen-Hub-REST-API"
 sidebarTitle: "Einführung"
-description: "Einstieg in die Pharen Hub REST API: Base URL, Bearer-Token-Authentifizierung, Scopes, Rate Limits und interaktive Mintlify-Playground-Beispiele."
+description: "Finde die Basis-URL, das Anfrageformat und die Einstiege für API-Schlüssel und MCP."
 ---
 
-Die Pharen REST API gibt vertrauenswürdigen Backend-Services, Sync-Jobs und internen Tools Zugriff auf Pharen Hub. Die API-Referenz nutzt den interaktiven Mintlify-Playground, damit du Parameter prüfen, Beispiele generieren und API-Key-Anfragen direkt ausprobieren kannst.
+Über die Pharen-REST-API können Backend-Services, Sync-Jobs und interne Tools mit deinem Workspace arbeiten. Beginne mit einer Leseanfrage. In der Referenz findest du die Parameter und Berechtigungen für jeden Endpunkt.
 
 ## Basis-URL
 
-```bash
-https://pharen.app/api
-```
-
-Jede Endpoint-Seite hat einen **Try it**-Bereich. Setze **Authorization** auf deinen Bearer-Token und nutze danach das **baseUrl**-Feld in der Request-URL-Leiste für den Server, gegen den du testen möchtest.
-
-Für lokale Tests ersetzt du den Standardwert `https://pharen.app` durch `http://localhost:8000`. Gib `http://` oder `https://` mit an, damit der Playground eine gültige URL bauen kann. Playground-Anfragen werden direkt aus deinem Browser gesendet, daher muss dein lokales Backend laufen und Anfragen von der Docs-Seite erlauben.
+API-Pfade in Pharen Cloud beginnen mit `https://pharen.app/api`. Der vollständige Pfad zum Auflisten gespeicherter Listen ist `https://pharen.app/api/lists/`. Wenn deine Organisation eine eigene Pharen-Instanz betreibt, verwende deren Adresse.
 
 ## Authentifizierung
 
-Erstelle unter **Einstellungen -> API-Keys** einen begrenzten Key und sende ihn als Bearer-Token:
+Sende einen API-Schlüssel als Bearer-Token im Header `Authorization`. Scopes, Zielbereich und die Berechtigungen der erstellenden Person bestimmen, welche Aktionen der Schlüssel ausführen kann.
 
-```bash
-Authorization: Bearer phk_...
-```
-
-Wenn dein Client keinen `Authorization`-Header setzen kann, nutze stattdessen `X-API-Key`.
+## Erste Anfrage senden
 
 <CardGroup cols={2}>
-  <Card title="API-Keys erstellen" icon="key" href="/de/api-reference/api-keys">
-    Lerne, wie Scopes, Team-Ziele, Ablaufdaten und Rotation funktionieren.
+  <Card title="Erste Anfrage senden" icon="terminal" href="/de/api-reference/authentication">
+    Erstelle einen Leseschlüssel, frage die Listen in einem Team ab und prüfe Zugriffsfehler.
   </Card>
-  <Card title="Kalenderereignisse testen" icon="calendar" href="/de/api-reference/calendar/list-events">
-    Probiere eine read-only Anfrage im interaktiven Playground aus.
+  <Card title="API-Schlüssel verwalten" icon="key" href="/de/api-reference/api-keys">
+    Wähle Scopes und Zielbereiche und rotiere oder widerrufe Schlüssel.
+  </Card>
+  <Card title="Lese-Endpunkt ansehen" icon="list" href="/de/api-reference/lists/list-lists">
+    Sieh dir Parameter und Antwortformat für gespeicherte Listen an.
+  </Card>
+  <Card title="Client über Pharen MCP verbinden" icon="plug" href="/de/api-reference/mcp">
+    Gib einem externen KI-Client gezielten Zugriff auf Aktionen in Pharen.
   </Card>
 </CardGroup>
+
+## Anfrageformat
+
+Setze für JSON-Anfragen mit Body den Header `Content-Type: application/json`. Auf der Seite des Endpunkts findest du die unterstützten Parameter.
+
+## Antwortformat
+
+Das Antwortformat steht auf der Seite des Endpunkts. Der Listen-Endpunkt liefert beispielsweise die Einträge in `results` sowie Felder zur Seitennavigation wie `count`, `next` und `previous`.
+
+## HTTP-Statuscodes
+
+Die Referenz nennt die erwarteten Statuscodes für jeden Endpunkt. Wenn deine Anfrage `401`, `403` oder `404` zurückgibt, [prüfe die Authentifizierung und den Zugriff](/de/api-reference/authentication#fehler-bei-authentifizierung-und-zugriff).
+
+## Anfrage in der Referenz ausprobieren
+
+Öffne die Seite eines Endpunkts und wähle **Try it**. Trage den Bearer-Token unter **Authorization** ein und setze die dort beschriebenen Parameter. Für einen Lesetest öffnest du [Listen auflisten](/de/api-reference/lists/list-lists) und setzt `team_id` auf die UUID des Zielteams.
+
+Das Feld `baseUrl` erwartet die Serveradresse mit `http://` oder `https://`, etwa `https://pharen.app`. Die Referenz hängt den vollständigen Pfad ab `/api/` an. Bei der [lokalen Entwicklung](/de/general/local-setup) kannst du `http://localhost:8000` verwenden, wenn das Backend dort läuft und Anfragen von der Doku-Seite zulässt.

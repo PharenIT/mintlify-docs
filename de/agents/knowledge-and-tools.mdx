@@ -1,0 +1,27 @@
+---
+title: "Wissen, Plugins und Werkzeuge für Agenten"
+sidebarTitle: "Wissen und Werkzeuge"
+description: "Gib deinem Agenten die passenden Wissensquellen, Plugins und Werkzeuge und prüfe deren Zugriff."
+---
+
+In **Wissen & Erinnerungen** legst du Quellen fest, die der Agent für seine Antworten heranziehen soll. Ein Werkzeug gibt ihm eine Aktion, etwa den Abruf von Daten aus einem verbundenen Dienst. Ein Plugin ergänzt eine wiederverwendbare Fähigkeit für eine bestimmte Aufgabe.
+
+## Eine Wissensquelle hinzufügen
+
+<Steps>
+  <Step title="Test-Dokument vorbereiten">
+    [Erstelle in Space ein Doc](/de/space/edit-docs) mit dem Titel „Demo-Zugänge“. Schreibe hinein „Wenn die Einladung abgelaufen ist, bitte die einladende Person um einen neuen Link.“
+  </Step>
+  <Step title="Quelle und Anweisung ergänzen">
+    Öffne den Agenten. Wähle unter **Wissen & Erinnerungen** die Option **Wissensquelle hinzufügen** und das Doc. Ergänze unter **Anweisungen**, dass der Agent das Doc bei Fragen zu Demo-Zugängen prüfen soll.
+  </Step>
+  <Step title="Quelle im Testchat prüfen">
+    Frage „Was soll ich tun, wenn meine Einladung abgelaufen ist?“ Vergleiche die Antwort mit dem Doc. Prüfe bei Abweichungen, ob die richtige Quelle ausgewählt ist und die Anweisung zum Test passt.
+  </Step>
+</Steps>
+
+## Plugins und verbundene Werkzeuge
+
+Beginne mit der Fähigkeit, die für die Aufgabe erforderlich ist. Wähle unter **Plugins** ein verfügbares Plugin oder konfiguriere im Editor das benötigte Werkzeug. Ein Plugin aus [Space → Vorlagen](/de/space/templates) und die Verbindung zu einem externen Konto haben jeweils eigene Berechtigungen. Prüfe bei einem Werkzeug, welches Konto verbunden ist und welche Daten die Aktion lesen oder ändern darf. Die [Integrationen](/de/integrations/overview) erklären die Verbindung und enthalten Hilfe bei abgelaufener Anmeldung.
+
+Wenn eine Quelle fehlt, [prüfe die Freigabe](/de/help/sharing-access). Wenn du einen bereits ausgeführten Werkzeugaufruf nachvollziehen willst, öffne die [Historie des Agenten](/de/agents/automations-and-runs).

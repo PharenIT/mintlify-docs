@@ -1,0 +1,43 @@
+---
+title: "Pharen-Dokumente mit einem lokalen Ordner synchronisieren"
+sidebarTitle: "Desktop-Sync"
+description: "Verbinde einen Workspace mit deinem Mac, prüfe den lokalen und den Cloud-Status und bearbeite Konfliktkopien."
+keywords: ["Desktop-Sync", "lokaler Ordner", "Finder", "Cloud", ".pharen", "Konfliktkopie"]
+---
+
+Die Desktop-App kann Dokumente aus einem Workspace mit einem normalen Ordner auf deinem Mac synchronisieren. Beim lokalen Speichern bleiben deine Änderungen auf diesem Mac. Am Cloud-Status erkennst du, wann diese Änderungen im Workspace verfügbar sind.
+
+## Lokalen Sync-Ordner einrichten
+
+<Steps>
+  <Step title="Desktop-Sync öffnen">
+    Wechsle in der [Pharen-Hub-Desktop-App](/de/desktop/installation) zum gewünschten Workspace und öffne **Einstellungen → Verbindungen → Desktop-Sync**.
+  </Step>
+  <Step title="Ordner auswählen">
+    Wähle **Ordner auswählen** und gib den lokalen Ordner an, in dem Pharen die synchronisierten Dateien ablegen soll.
+  </Step>
+  <Step title="Workspace verbinden">
+    Aktiviere **Diesen Workspace-Ordner synchronisieren**. Falls sich die Anmeldung im Browser öffnet, verwende dasselbe Pharen-Konto und bestätige den Workspace. Kehre zur Desktop-App zurück, sobald die Verbindung steht.
+  </Step>
+  <Step title="Ersten Sync prüfen">
+    Wähle **Ordner öffnen**, um die Dateien zu finden. Speichere zur Kontrolle eine Änderung in einem Testdokument, warte auf die Bestätigung im Cloud-Status und öffne dasselbe Dokument im Browser.
+  </Step>
+</Steps>
+
+Im lokalen Editor kann ein unverbundenes Dokument auf deinem Mac bleiben. Sobald du einen Workspace verbunden hast, kannst du im Editor über **Cloud-Kopie erstellen…** das Ziel für eine neue Cloud-Kopie wählen.
+
+## Ausstehende Änderungen und Konflikte prüfen
+
+Öffne **Einstellungen → Desktop-Sync** und prüfe **Dateien mit ausstehenden Änderungen**. Wenn du offline bist, warten ausstehende Änderungen auf die nächste Verbindung. Folge bei einer fehlgeschlagenen Synchronisierung der Meldung und wähle **Erneut versuchen**, sobald die Aktion verfügbar ist.
+
+Pharen legt Konfliktkopien zur Prüfung auf deinem Mac ab. Öffne die Kopie und vergleiche die Änderungen. Wenn du ein `.pharen`-Dokument als separate Cloud-Kopie behalten willst, wähle in Space **Erstellen → Pharen-Dokument importieren** und entscheide, wer Zugriff haben soll. Öffne die Cloud-Kopie im Browser, bevor du die lokale Kopie entfernst. Die Schritte findest du unter [Docs importieren und exportieren](/de/space/import-export), die Zugriffsoptionen unter [Freigaben und Zugriff](/de/help/sharing-access).
+
+<Note>
+  In Pharen Hub v0.1.2 kann der Upload auf eine Bestätigung warten, nachdem du den Titel eines verbundenen Dokuments im lokalen Editor geändert hast. Deine lokale Datei ist gespeichert. Behalte diese Kopie und öffne das ursprüngliche Dokument im Browser, um den Titel in der Cloud zu prüfen. [Pharen-Hub-Release v0.1.2](https://github.com/PharenIT/Public-Assets/releases/tag/v0.1.2)
+</Note>
+
+## Pausieren oder trennen
+
+- Wähle **Ordner-Sync pausieren**, um Übertragungen für den normalen lokalen Ordner anzuhalten. Ausstehende Änderungen bleiben erhalten. Mit **Ordner-Sync fortsetzen** nimmst du die Übertragung wieder auf.
+- Ein separat verbundener **Finder**-Cloud-Ort lädt Dateien bei Bedarf herunter und synchronisiert weiter, wenn der normale Ordner pausiert ist.
+- Wähle **Desktop von diesem Workspace trennen**, wenn du den Zugriff dieses Macs auf den Workspace widerrufen möchtest. Prüfe die Bestätigung in der Desktop-App. Der normale lokale Ordner und die Cloud-Dateien bleiben erhalten.

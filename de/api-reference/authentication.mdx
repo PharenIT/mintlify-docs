@@ -1,11 +1,83 @@
 ---
-title: "Pharen API-Authentifizierung: API-Keys und Bearer-Token"
+title: "Erste Anfrage mit einem Pharen-API-Schlüssel"
 sidebarTitle: "Authentifizierung"
-description: "Authentifiziere jede Anfrage an die Pharen API mit einem Bearer-Token-API-Key. So erstellst du den Schlüssel und nutzt ihn in jeder Sprache."
+description: "Erstelle einen Leseschlüssel, sende eine REST-Anfrage und prüfe Fehler bei Authentifizierung und Zugriff."
+keywords: ["API-Schlüssel", "Bearer-Token", "X-API-Key", "401", "403"]
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
+Mit einem API-Schlüssel kannst du die Pharen-REST-API aus einem Skript oder Backend aufrufen. Im Beispiel liest du die Listen, auf die der Schlüssel in einem Team Zugriff hat.
 
-<Note>
-  Eine vollständige Anleitung zu Erstellung, Scopes, Zielbereichen und Rotation findest du unter [API-Keys](/de/api-reference/api-keys).
-</Note>
+## API-Schlüssel erstellen
+
+<Steps>
+  <Step title="API-Einstellungen öffnen">
+    Öffne im gewünschten Workspace [**Einstellungen → Persönlich → API**](https://pharen.app/settings/api) und wähle **Neuer Schlüssel**.
+  </Step>
+  <Step title="Zugriff auf ein Team begrenzen">
+    Gib einen Namen wie `listen-lesetest` ein. Wähle unter **Zielbereich** die Option **Ausgewählte Teams** und markiere das Team, dessen Listen du abfragen möchtest.
+  </Step>
+  <Step title="Leseberechtigung für Listen vergeben">
+    Wähle für **Listen** die Stufe **Lesen** (`lists:read`) und dann **Schlüssel erstellen**. Kopiere den vollständigen `phk_`-Schlüssel, sobald Pharen ihn anzeigt.
+  </Step>
+</Steps>
+
+Hinterlege den Schlüssel in einem Secret-Manager oder in einer serverseitigen Umgebungsvariablen namens `PHAREN_API_KEY`. Details zu Zielbereichen, Scopes und Rotation findest du unter [API-Schlüssel](/de/api-reference/api-keys).
+
+## Erste Leseanfrage senden
+
+Setze `PHAREN_TEAM_ID` auf die UUID des ausgewählten Teams. Falls du die UUID brauchst, frage einen Team-Admin. Sende eine `GET`-Anfrage an [Listen auflisten](/de/api-reference/lists/list-lists).
+
+<CodeGroup>
+
+```bash curl
+curl --fail-with-body \
+  --header "Authorization: Bearer $PHAREN_API_KEY" \
+  "https://pharen.app/api/lists/?team_id=$PHAREN_TEAM_ID"
+```
+
+```javascript JavaScript (Node.js)
+const url = new URL("https://pharen.app/api/lists/");
+url.searchParams.set("team_id", process.env.PHAREN_TEAM_ID);
+
+const response = await fetch(url, {
+  headers: { Authorization: `Bearer ${process.env.PHAREN_API_KEY}` },
+});
+if (!response.ok) {
+  throw new Error(`Pharen returned HTTP ${response.status}`);
+}
+console.log((await response.json()).results);
+```
+
+```python Python (requests)
+import os
+import requests
+
+response = requests.get(
+    "https://pharen.app/api/lists/",
+    params={"team_id": os.environ["PHAREN_TEAM_ID"]},
+    headers={"Authorization": f"Bearer {os.environ['PHAREN_API_KEY']}"},
+    timeout=30,
+)
+response.raise_for_status()
+print(response.json()["results"])
+```
+
+</CodeGroup>
+
+Bei Erfolg bekommst du `200 OK`. Das Feld `results` enthält die Listen, die der Schlüssel lesen darf, und kann leer sein. Falls dein Client einen alternativen Header braucht, verwende `X-API-Key` mit dem unveränderten Schlüssel als Wert.
+
+## Fehler bei Authentifizierung und Zugriff
+
+| Antwort | Was du prüfen kannst |
+| --- | --- |
+| `401 Unauthorized` | Prüfe, ob der Header den vollständigen Schlüssel enthält und dieser noch aktiv ist. Abgelaufene oder widerrufene Schlüssel brauchen Ersatz. Ein bekannter Schlüssel, der nicht mehr funktioniert, kann `session_revoked` zurückgeben. |
+| `403 Forbidden` | Prüfe den erforderlichen Scope, den Workspace oder das Team in der Anfrage und den aktuellen Zugriff der Person, die den Schlüssel erstellt hat. `workspace_access_revoked` bedeutet, dass diese Person den Zugriff auf den Workspace verloren hat. |
+| `404 Not Found` | Prüfe bei einem Aufruf für ein bestimmtes Objekt die URL. Kläre, ob die Ressource noch existiert und für die erstellende Person sichtbar ist. |
+
+## Schlüssel widerrufen
+
+Wenn ein Schlüssel offengelegt wurde, [widerrufe ihn und aktualisiere deine Integration](/de/api-reference/api-keys#ablauf-und-rotation).
+
+## Scopes und Berechtigungen
+
+Für einen Schlüssel gelten seine Scopes, der Zielbereich und der aktuelle Zugriff der erstellenden Person. Siehe [Scope-Referenz](/de/api-reference/api-keys#scope-referenz) oder [Pharen MCP](/de/api-reference/mcp) für externe KI-Clients.

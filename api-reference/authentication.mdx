@@ -1,127 +1,83 @@
 ---
-title: "Pharen API Authentication: API Keys and Bearer Tokens"
+title: "Make your first request with a Pharen API key"
 sidebarTitle: "Authentication"
-description: "Authenticate every Pharen API request with a Bearer token API key or the X-API-Key header, including curl, Python, and Node.js code examples."
+description: "Create a read-only key, send a REST request, and diagnose authentication or access errors."
+keywords: ["API key", "Bearer token", "X-API-Key", "401", "403"]
 ---
 
-Every request you make to the Pharen API must be authenticated. Send a scoped API key as a Bearer token in the `Authorization` header. Without a valid key, the API returns `401 Unauthorized` and does not process the request.
+Use a scoped API key to call the Pharen REST API from a script or backend. This example reads the lists available to the key in one team.
 
 ## Generate an API key
 
-You manage your API keys from inside the Pharen Hub dashboard:
+<Steps>
+  <Step title="Open API settings">
+    In the workspace you want to use, open [**Settings → Personal → API**](https://pharen.app/settings/api) and select **New API Key**.
+  </Step>
+  <Step title="Limit access to one team">
+    Enter a name such as `list-read-test`. Under **Access target**, choose **Selected teams** and select the team you want to query.
+  </Step>
+  <Step title="Grant read access to Lists">
+    Choose **Read** for **Lists** (`lists:read`) and select **Create API key**. Copy the full `phk_` key when Pharen displays it.
+  </Step>
+</Steps>
 
-1. Sign in to [pharen.app](https://pharen.app).
-2. Navigate to **Settings → API Keys** in the left sidebar.
-3. Click **New API Key**.
-4. Give your key a descriptive name (e.g., `ci-pipeline` or `data-export-script`).
-5. Choose an access target and scopes.
-6. Copy the key immediately — it is only shown once in full at creation time.
-
-<Warning>
-  Treat your API key like a password. Anyone who holds it can make API calls on behalf of your workspace. Do not commit keys to source control, log them, or expose them in client-side code. Use environment variables or a secrets manager instead.
-</Warning>
-
-For a full walkthrough of key scopes, team targets, rotation, and storage, see [API keys](/api-reference/api-keys).
+Store the key in a secrets manager or server-side environment variable named `PHAREN_API_KEY`. See [API keys](/api-reference/api-keys) for key targets, scopes, and rotation.
 
 ## Use your API key
 
-Pass your API key as a Bearer token in the `Authorization` header of every HTTP request:
-
-```bash
-Authorization: Bearer YOUR_API_KEY
-```
-
-The examples below call the calendar events endpoint. You can also use the interactive playground on each endpoint page.
+Set `PHAREN_TEAM_ID` to the UUID of the selected team. If you need the UUID, ask the team admin. Send a `GET` request to [List saved lists](/api-reference/lists/list-lists).
 
 <CodeGroup>
 
 ```bash curl
-curl https://pharen.app/api/calendar/events/ \
-  --request GET \
-  --header "Authorization: Bearer YOUR_API_KEY" \
-  --header "Content-Type: application/json"
+curl --fail-with-body \
+  --header "Authorization: Bearer $PHAREN_API_KEY" \
+  "https://pharen.app/api/lists/?team_id=$PHAREN_TEAM_ID"
 ```
 
-```javascript JavaScript (fetch)
-const response = await fetch("https://pharen.app/api/calendar/events/", {
-  method: "GET",
-  headers: {
-    "Authorization": `Bearer ${process.env.PHAREN_API_KEY}`,
-    "Content-Type": "application/json",
-  },
+```javascript JavaScript (Node.js)
+const url = new URL("https://pharen.app/api/lists/");
+url.searchParams.set("team_id", process.env.PHAREN_TEAM_ID);
+
+const response = await fetch(url, {
+  headers: { Authorization: `Bearer ${process.env.PHAREN_API_KEY}` },
 });
-
 if (!response.ok) {
-  const error = await response.json();
-  throw new Error(error.error.message);
+  throw new Error(`Pharen returned HTTP ${response.status}`);
 }
-
-const data = await response.json();
-console.log(data);
+console.log((await response.json()).results);
 ```
 
 ```python Python (requests)
 import os
 import requests
 
-headers = {
-    "Authorization": f"Bearer {os.environ['PHAREN_API_KEY']}",
-    "Content-Type": "application/json",
-}
-
 response = requests.get(
-    "https://pharen.app/api/calendar/events/",
-    headers=headers,
+    "https://pharen.app/api/lists/",
+    params={"team_id": os.environ["PHAREN_TEAM_ID"]},
+    headers={"Authorization": f"Bearer {os.environ['PHAREN_API_KEY']}"},
+    timeout=30,
 )
 response.raise_for_status()
-
-data = response.json()
-print(data)
+print(response.json()["results"])
 ```
 
 </CodeGroup>
 
-If your HTTP client cannot set a Bearer token, send the same key through `X-API-Key`:
-
-```bash
-X-API-Key: YOUR_API_KEY
-```
-
-<Info>
-  In the examples above, the API key is read from an environment variable (`PHAREN_API_KEY`). This is the recommended approach — it keeps secrets out of your codebase and makes rotating keys straightforward.
-</Info>
+A successful request returns `200 OK`. The `results` array contains the lists the key can read and may be empty. If your client needs an alternative header, send the same key as `X-API-Key` with the raw key as its value.
 
 ## Authentication Errors
 
-If your request cannot be authenticated, the API responds with one of the following errors:
-
-| Status | Code | Cause |
-|--------|------|-------|
-| `401 Unauthorized` | `missing_token` | No `Authorization` header was present in the request. |
-| `401 Unauthorized` | `invalid_token` | The token provided is malformed, expired, or does not exist. |
-| `403 Forbidden` | `insufficient_permissions` | The key is valid but lacks permission to access this resource or perform this action. |
-
-An error response looks like this:
-
-```json
-{
-  "error": {
-    "code": "invalid_token",
-    "message": "The API key provided is invalid or has been revoked."
-  }
-}
-```
+| Response | What to check |
+| --- | --- |
+| `401 Unauthorized` | Check that you sent the full key in the header and that it is still active. An expired or revoked key needs a replacement. A known key that can no longer be used may return `session_revoked`. |
+| `403 Forbidden` | Check the required scope, the workspace or team named in the request, and the key creator's current access. `workspace_access_revoked` means the key creator lost access to the workspace. |
+| `404 Not Found` | For a request to a specific resource, check the URL and confirm that the object still exists and that the key creator can see it. |
 
 ## Revoking a Key
 
-If a key is compromised or no longer needed, revoke it immediately from **Settings → API Keys** in the dashboard. Revoked keys stop working instantly. You can generate a replacement key at any time without disrupting other keys.
-
-<Note>
-  Rotating keys periodically is a good security practice, even if you have no reason to suspect a compromise. Consider setting a reminder to rotate production keys every 90 days.
-</Note>
+If a key is exposed, [revoke it and update your integration](/api-reference/api-keys#expiration-and-rotation).
 
 ## Key scopes and permissions
 
-API keys combine explicit key scopes with the permissions of the workspace member who created them. If that member's role is changed or their account is deactivated, all keys they created reflect the updated permissions or stop working.
-
-For production integrations, create keys under a dedicated service account with only the scopes your integration requires. See the [API keys scope reference](/api-reference/api-keys#scope-reference) for the full list.
+A key combines its scopes and access target with the current access of the person who created it. See the [scope reference](/api-reference/api-keys#scope-reference) or the [Pharen MCP setup](/api-reference/mcp) for external AI clients.

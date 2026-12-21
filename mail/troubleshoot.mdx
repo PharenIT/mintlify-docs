@@ -1,0 +1,25 @@
+---
+title: "Fix mailbox connection, sync and send issues"
+sidebarTitle: "Troubleshoot Mail"
+description: "Find the right mailbox, review sync status, authorize your provider again, or troubleshoot sending mail."
+---
+
+Start in **Settings → Integrations → Mail accounts**. Check that the account appears and note its status or any displayed error.
+
+## Mailbox missing or access denied
+
+1. Check that you’re signed in to the intended Pharen account. In the provider window, select the matching Google or Microsoft account and complete the permission prompts.
+2. After the authorization, reopen **Mail accounts** and verify that the account appears. If your organization blocks the connection, ask your mail administrator which apps or permissions are allowed.
+3. If the connection has lost authorization, use [Connect account](/mail/connect) for that provider and authorize the same address again. For custom accounts, verify IMAP and SMTP settings and any app password your provider requires. Use **Test connection** on the custom mailbox.
+
+## Messages are missing or still syncing
+
+- In **Mail**, check the account, folder, and current search. Clear the search and select **Refresh mail**.
+- In **Mail accounts**, look for a queued sync, a sync in progress, or a scheduled retry. Give it time to finish, especially after connecting an account for the first time.
+- Compare with the provider’s inbox and check whether the same message is present there. If Pharen shows that the mailbox connection needs attention, return to the connection steps above.
+
+## A message won’t send
+
+Check the sender, recipient addresses and any attachment error in the composer. If you scheduled the message, check its scheduled time. For a custom mailbox, verify the outgoing SMTP settings with your mail provider and use **Test connection** before trying again.
+
+If the problem persists, include the provider, mailbox status, and error message when you [contact support](/help/contact-support). Share only the account details needed to describe the issue.

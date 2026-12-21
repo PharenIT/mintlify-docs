@@ -4,22 +4,257 @@
   "icon": "panels-top-left",
   "tabs": [
     {
-      "tab": "Hub",
+      "tab": "Start",
       "pages": [
         "hub/overview",
-        "hub/ai-agents",
-        "hub/workflows",
-        "hub/docs-and-lists",
-        "hub/channels-and-mail",
-        "hub/mobile-app"
+        "quickstart",
+        "introduction",
+        "general/concepts",
+        "general/overview"
       ]
     },
     {
-      "tab": "General",
-      "pages": [
-        "general/overview",
-        "general/concepts",
-        "general/local-setup"
+      "tab": "Help",
+      "groups": [
+        {
+          "group": "Find help",
+          "icon": "life-buoy",
+          "pages": [
+            "help/overview"
+          ]
+        },
+        {
+          "group": "Account & sign-in",
+          "icon": "key-round",
+          "pages": [
+            "help/reset-password",
+            "help/sign-in",
+            "help/two-factor-auth",
+            "help/notifications"
+          ]
+        },
+        {
+          "group": "Workspaces & access",
+          "icon": "users",
+          "pages": [
+            "help/accept-invite",
+            "help/switch-workspace",
+            "help/sharing-access"
+          ]
+        },
+        {
+          "group": "Content & data",
+          "icon": "files",
+          "pages": [
+            "help/restore-document",
+            "help/archive-list-records",
+            "help/list-csv"
+          ]
+        },
+        {
+          "group": "Support",
+          "icon": "message-circle",
+          "pages": [
+            "help/contact-support"
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "Features",
+      "groups": [
+        {
+          "group": "Calendar & booking",
+          "icon": "calendar",
+          "pages": [
+            "calendar/overview",
+            "calendar/create-event",
+            "calendar/sources",
+            "calendar/booking-pages",
+            "calendar/book-an-appointment"
+          ],
+          "expanded": true
+        },
+        {
+          "group": "Space & data",
+          "icon": "folder-open",
+          "pages": [
+            "hub/docs-and-lists",
+            {
+              "group": "Space and Docs",
+              "icon": "file-text",
+              "pages": [
+                "space/overview",
+                "space/files-and-folders",
+                "space/edit-docs",
+                "space/import-export",
+                "space/templates"
+              ]
+            },
+            {
+              "group": "Lists",
+              "icon": "list",
+              "pages": [
+                "lists/overview",
+                "lists/fields",
+                "lists/views"
+              ]
+            },
+            {
+              "group": "Media",
+              "icon": "presentation",
+              "pages": [
+                "space/presentations",
+                "space/activities",
+                "space/design-systems",
+                "space/video",
+                "space/signatures"
+              ]
+            }
+          ]
+        },
+        {
+          "group": "AI & automation",
+          "icon": "sparkles",
+          "pages": [
+            {
+              "group": "AI and agents",
+              "icon": "bot",
+              "pages": [
+                "hub/ai-agents",
+                "ai/overview",
+                "ai/context",
+                "agents/overview",
+                "agents/knowledge-and-tools",
+                "agents/automations-and-runs"
+              ]
+            },
+            {
+              "group": "Workflows",
+              "icon": "workflow",
+              "pages": [
+                "workflows/overview",
+                "workflows/triggers",
+                "workflows/actions",
+                "workflows/runs",
+                "hub/workflows"
+              ]
+            },
+            {
+              "group": "Projects and transformation",
+              "icon": "folder-kanban",
+              "pages": [
+                "projects/overview",
+                "projects/context",
+                "projects/sharing",
+                "transformation/overview",
+                "transformation/pipelines"
+              ]
+            },
+            {
+              "group": "Studio",
+              "icon": "app-window",
+              "pages": [
+                "studio/overview",
+                "studio/getting-started",
+                "studio/publishing"
+              ]
+            }
+          ]
+        },
+        {
+          "group": "Collaboration",
+          "icon": "messages-square",
+          "pages": [
+            "hub/channels-and-mail",
+            {
+              "group": "Channels and meetings",
+              "icon": "video",
+              "pages": [
+                "channels/overview",
+                "channels/messaging",
+                "meetings/overview",
+                "meetings/join"
+              ]
+            },
+            {
+              "group": "Mail and integrations",
+              "icon": "mail",
+              "pages": [
+                "mail/connect",
+                "mail/inbox",
+                "mail/troubleshoot",
+                "integrations/overview"
+              ]
+            },
+            {
+              "group": "Clips",
+              "icon": "clapperboard",
+              "pages": [
+                "clips/overview",
+                "clips/transcripts",
+                "clips/sharing"
+              ]
+            }
+          ]
+        },
+        {
+          "group": "Apps & devices",
+          "icon": "laptop",
+          "pages": [
+            {
+              "group": "Desktop",
+              "icon": "monitor",
+              "pages": [
+                "desktop/installation",
+                "desktop/sync"
+              ]
+            },
+            {
+              "group": "Mobile",
+              "icon": "smartphone",
+              "pages": [
+                "hub/mobile-app",
+                "mobile/overview",
+                "mobile/installation"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "tab": "Administration",
+      "groups": [
+        {
+          "group": "Workspace",
+          "icon": "users",
+          "pages": [
+            "workspace-setup",
+            "admin/members",
+            "admin/roles-and-permissions"
+          ]
+        },
+        {
+          "group": "Security & privacy",
+          "icon": "shield",
+          "pages": [
+            "admin/workspace-sso",
+            "admin/two-factor-auth",
+            "admin/data-retention"
+          ]
+        },
+        {
+          "group": "Plans, billing & usage",
+          "icon": "credit-card",
+          "pages": [
+            "billing/plans",
+            "billing/ai-credits",
+            "billing/faq",
+            "admin/budget-controls",
+            "admin/ai-model-policies"
+          ]
+        }
       ]
     },
     {
@@ -36,78 +271,7 @@
       ]
     },
     {
-      "tab": "Mobile",
-      "pages": [
-        "mobile/overview",
-        "mobile/installation"
-      ]
-    },
-    {
-      "tab": "Workflows",
-      "pages": [
-        "workflows/overview",
-        "workflows/triggers",
-        "workflows/actions"
-      ]
-    },
-    {
-      "tab": "Lists",
-      "pages": [
-        "lists/overview",
-        "lists/fields",
-        "lists/views"
-      ]
-    },
-    {
-      "tab": "Studio",
-      "pages": [
-        "studio/overview",
-        "studio/getting-started"
-      ]
-    },
-    {
-      "tab": "Transformation",
-      "pages": [
-        "transformation/overview",
-        "transformation/pipelines"
-      ]
-    },
-    {
-      "tab": "Documentation",
-      "groups": [
-        {
-          "group": "Get Started",
-          "icon": "rocket",
-          "expanded": true,
-          "pages": [
-            "introduction",
-            "quickstart",
-            "workspace-setup"
-          ]
-        },
-        {
-          "group": "Security & Admin",
-          "icon": "shield",
-          "pages": [
-            "admin/roles-and-permissions",
-            "admin/budget-controls",
-            "admin/ai-model-policies",
-            "admin/two-factor-auth"
-          ]
-        },
-        {
-          "group": "Plans & Billing",
-          "icon": "credit-card",
-          "pages": [
-            "billing/plans",
-            "billing/ai-credits",
-            "billing/faq"
-          ]
-        }
-      ]
-    },
-    {
-      "tab": "API Reference",
+      "tab": "API & MCP",
       "groups": [
         {
           "group": "Overview",
@@ -156,6 +320,13 @@
           "pages": [
             "api-reference/agents/list-agents",
             "api-reference/agents/chat-agent"
+          ]
+        },
+        {
+          "group": "Development",
+          "icon": "terminal",
+          "pages": [
+            "general/local-setup"
           ]
         }
       ]

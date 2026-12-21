@@ -1,0 +1,41 @@
+---
+title: "Integrationen verbinden und verwalten"
+sidebarTitle: "Integrationen verwalten"
+description: "Finde die passenden Pharen-Einstellungen für einen Dienst und verbinde, prüfe oder trenne dein Konto."
+---
+
+Unter **Einstellungen → Integrationen** siehst du verbundene Konten und Dienste. Die Anbieterauswahl zeigt die Verbindungsoptionen deiner Pharen-Umgebung. Was du einrichten kannst, hängt auch von deinen Berechtigungen ab.
+
+## Die passende Einstellung finden
+
+| Was du verbinden möchtest | Anleitung |
+| --- | --- |
+| Gmail, Outlook oder einen eigenen Mailserver zum Senden und Empfangen | [Mail-Konto verbinden](/de/mail/connect) |
+| Einen Kalender oder Kalender-Feed | [Kalenderquelle wählen](/de/calendar/sources) |
+| Den Anmeldedienst deiner Organisation | [Workspace-SSO einrichten](/de/admin/workspace-sso) |
+| Einen Dienst oder MCP-Server, den ein Agent nutzen soll | [Wissen und Werkzeuge für Agenten einrichten](/de/agents/knowledge-and-tools) |
+| Einen externen MCP-Client, der sich mit Pharen verbinden soll | [Mit dem Pharen-MCP-Server verbinden](/de/api-reference/mcp) |
+
+## Anbieter verbinden
+
+<Steps>
+  <Step title="Anbieterauswahl öffnen">
+    Wähle **Integration hinzufügen**. Wähle den Dienst aus und prüfe seine angebotenen Verbindungsmethoden.
+  </Step>
+  <Step title="Zugriff autorisieren">
+    Wenn der Anbieter ein Anmeldefenster öffnet, prüfe Konto und Berechtigungen vor dem Bestätigen. Wenn Pharen Zugriffstoken oder Client-Zugangsdaten anbietet, gib die Zugangsdaten des Dienstes in die dafür vorgesehenen Felder ein.
+  </Step>
+  <Step title="Verbundenes Konto prüfen">
+    Prüfe anschließend unter **Integrationen**, ob der richtige Anbieter und das richtige Konto angezeigt werden. Öffne danach den Agenten, Workflow oder die Funktion, die die Verbindung braucht, und prüfe, ob das gewünschte Konto dort verfügbar ist.
+  </Step>
+</Steps>
+
+## Verbindung erneuern oder trennen
+
+Wenn Zugangsdaten ablaufen oder der Anbieter den Zugriff entzieht, öffne den Anbieter in der Auswahl und autorisiere den Zugriff erneut oder ersetze die Zugangsdaten, wenn diese Option angeboten wird. Fehlt die Verbindungsmethode deines Anbieters, bitte deine Workspace-Administration, die Einrichtung zu prüfen.
+
+Um ein Konto zu entfernen, wähle bei diesem Konto unter **Integrationen** die Aktion **Trennen**. Prüfe anschließend in Workflows oder Agenten, die diese Verbindung nutzen, welches Konto sie beim nächsten Lauf verwenden. Wenn du auch die Freigabe beim Anbieter widerrufen möchtest, prüfe dort die Liste der autorisierten Apps.
+
+<Card title="Hilfe zu einer Verbindung erhalten" icon="circle-question" href="/de/help/contact-support">
+  Nenne dem Support den Anbieter, den fehlgeschlagenen Schritt und die Fehlermeldung.
+</Card>

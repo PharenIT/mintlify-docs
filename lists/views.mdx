@@ -1,9 +1,40 @@
 ---
-title: "Table, Kanban, and Calendar list views"
+title: "Create and save list views"
 sidebarTitle: "Views"
-description: "Switch between table, Kanban, and calendar views in Pharen Hub lists, then filter, sort, and group records to fit each team's workflow."
+description: "Display the same list records in a table, Kanban board, calendar, or Gantt chart."
 ---
 
-<Note>
-  Placeholder — content coming soon.
-</Note>
+Use views to look at the same records in different ways. In a content calendar, you can update several posts in a table, group them by status in Kanban, and see publication dates on a calendar.
+
+## Choose a view type
+
+| View | Use it for | Fields to set up |
+| --- | --- | --- |
+| **Table** | Editing entries side by side or finding records by filters and sorting. | No special fields. |
+| **Kanban** | Grouping cards by status, such as “Draft”, “In review”, and “Published”. | A **Select** field with your statuses. |
+| **Calendar** | Seeing records on dates, such as scheduled publication days. | A **Date** field for the start and an optional end date field. Use the publication date as the start for a one-day event. |
+| **Gantt** | Seeing how work periods overlap on a timeline. | Two **Date** fields for the start and end of the work. |
+
+If a field is missing from the setup menu, [add a field](/lists/fields) of the matching type first.
+
+## Add a view
+
+<Steps>
+  <Step title="Open the view picker">
+    Select the current view name above the list, then choose **Create new view**.
+  </Step>
+  <Step title="Choose the type and fields">
+    Enter a name such as “Publication schedule”, choose **Calendar**, and set your publication date field as the **Start date field**. The type is fixed when you create the view.
+  </Step>
+  <Step title="Create the view">
+    Select **Create view**. Use the view picker to move between this view and the others in the list.
+  </Step>
+</Steps>
+
+## Save a filtered view
+
+Set a table filter, such as **Status** is **In review**. When **View changed** appears, choose **Save** if available to update the current view. To keep the filter in its own view, choose **Save as new view**, enter a name, and select **Save view**. Use the search field and **Sort** to find and review entries while you work.
+
+To control which view opens when someone enters the list, set **Default view** when creating it or select **Set as default** in the view controls later.
+
+For connected calendars in the Hub's **Calendar** module, see [Calendar sources](/calendar/sources).

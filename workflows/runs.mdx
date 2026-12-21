@@ -1,0 +1,30 @@
+---
+title: "Inspect workflow runs and errors"
+sidebarTitle: "Runs and errors"
+description: "Find a workflow run, inspect its steps, and decide when to try again."
+keywords: ["workflow error","workflow did not start","retry run"]
+---
+
+Open **Runs** to inspect an execution and see which steps it reached. First select the workflow in the team where it ran.
+
+<Steps>
+  <Step title="Find the run">
+    Open **Runs** and select the run by its start time and status. In the workflow graph, select the first node marked as failed.
+  </Step>
+  <Step title="Inspect the step">
+    Review the **Inputs**, **Outputs**, and message in **Run details**. For the “Read a support request” test, look for the expected list and sample record in List Action.
+  </Step>
+  <Step title="Fix the cause and test again">
+    Correct the settings in the editor or reconnect the account. Verify with a new test run. Use **Retry** when it is available for the run and you have checked which steps already made changes.
+  </Step>
+</Steps>
+
+## If no run appears
+
+For a manual run, check the team, your execute permission, and the [manual trigger](/workflows/overview). For an automatic run, check that the workflow is **Live** and that the source generated an event matching the [trigger](/workflows/triggers). For connection errors, open [Integrations](/integrations/overview).
+
+<Warning>
+  Before running again, check whether an earlier step changed data or sent messages. Review the affected data before triggering the action again.
+</Warning>
+
+Use **Versions** to compare saved versions and restore an older one as a draft. Review the draft before publishing.

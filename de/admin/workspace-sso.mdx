@@ -1,0 +1,26 @@
+---
+title: "Single Sign-On für den Workspace einrichten"
+sidebarTitle: "Single Sign-On"
+description: "Verbinde einen OpenID-Connect-Anbieter und teste als Workspace-Inhaber die Firmenanmeldung in Pharen."
+keywords: ["SSO", "OIDC", "Microsoft Entra", "Google Workspace", "Firmenanmeldung"]
+---
+
+Der Workspace-Inhaber kann Single Sign-On (SSO) einrichten. Du brauchst Zugriff auf die Verwaltung des Identitätsanbieters und einen OpenID-Connect-Client für Pharen.
+
+<Steps>
+  <Step title="Client beim Identitätsanbieter registrieren">
+    Registriere beim Anbieter einen Web-Client. Verwende die HTTPS-Callback-URL deiner Pharen-Bereitstellung mit dem Pfad `/api/auth/sso/callback/`. Wenn du den API-Hostnamen deiner Bereitstellung brauchst, [frag den Pharen-Support](/de/help/contact-support), bevor du den Anbieter aktivierst.
+  </Step>
+  <Step title="Anbieter in Pharen hinzufügen">
+    [Wechsle in den Workspace](/de/help/switch-workspace) und öffne [Einstellungen → Workspace → Single Sign-On](https://pharen.app/settings/organization/sso). Wähle **SSO-Anbieter hinzufügen** und dann **Google**, **Microsoft** oder **OpenID Connect**. Gleiche Issuer- und Discovery-URL mit den Angaben deines Anbieters ab. Trage Client ID, Client Secret und die erforderlichen Scopes ein.
+  </Step>
+  <Step title="Anmeldung testen">
+    Speichere und aktiviere den Anbieter. Wähle **SSO testen** und melde dich mit einem Testkonto an, das Zugang zum Workspace hat. Prüfe die E-Mail-Adresse und den Workspace, in dem du landest, bevor du die Anleitung zur Anmeldung weitergibst.
+  </Step>
+</Steps>
+
+## Wenn der Test fehlschlägt
+
+Prüfe die Weiterleitungs-URL einschließlich des abschließenden Schrägstrichs, die Issuer- und Discovery-URL, die Client-Zugangsdaten und den Zugang des Testkontos beim Anbieter. Beim Bearbeiten eines bestehenden Anbieters kannst du das Secret-Feld leer lassen, um das aktuelle Secret zu behalten.
+
+Mitglieder können der Anleitung [Firmenanmeldung oder externer Anbieter](/de/help/sign-in#firmenanmeldung-oder-externer-anbieter) folgen. Unter [Zwei-Faktor-Authentifizierung verlangen](/de/admin/two-factor-auth) findest du die separate Einstellung für den Workspace.

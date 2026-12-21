@@ -1,18 +1,28 @@
 ---
-title: "Pharen Hub Abrechnungs-FAQ: Pläne, Credits und Preise"
-sidebarTitle: "FAQ"
-description: "Antworten auf häufige Fragen zur Abrechnung in Pharen Hub — Auswahl des Plans, AI Credits, Workflow-Läufe, Listenlimits und Preisnachlässe."
+title: "Fragen zur Abrechnung"
+sidebarTitle: "Abrechnungsfragen"
+description: "Finde Rechnungen und Abrechnungsdaten, prüfe den Zahlungsstatus und kläre den Zugriff auf die Abrechnung."
+keywords: ["Rechnung", "Rechnungsadresse", "Zahlungsart", "Abrechnungs-FAQ"]
 ---
 
-Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vollständig ist.
-
-<Note>
-  Die vollständige deutsche Fassung folgt. Bis dahin kannst du die englische Originalseite nutzen: [English version](/billing/faq).
-</Note>
-
-## Self-Hosting-Lizenz
+[Öffne die Abrechnung](https://pharen.app/settings/organization/billing) im Workspace, den du prüfen möchtest.
 
 <AccordionGroup>
+  <Accordion title="Wo finde ich meine Rechnungen?">
+    Öffne **Abrechnung → Verlauf**. Wähle beim passenden Zeitraum **PDF herunterladen**, wenn die Aktion angezeigt wird. Für einzelne Zahlungen steht gegebenenfalls **Beleg öffnen** bereit. Im Bereich für die Rechnungsadresse kannst du die Firmendaten des Workspace aktualisieren.
+  </Accordion>
+  <Accordion title="Warum kann ich den Tarif oder die Zahlungsart nicht ändern?">
+    Prüfe, welcher Workspace aktiv ist. Falls die Aktion weiterhin fehlt, frag die Person, die dort die Abrechnung verwaltet. Die verfügbaren Tarife findest du unter [Pharen-Tarif ansehen oder ändern](/de/billing/plans).
+  </Accordion>
+  <Accordion title="Wie ändere ich die Standard-Zahlungsart?">
+    Füge unter **Abrechnung** die neue Zahlungsart hinzu. Sobald sie in der Liste steht, wähle **Als Standard setzen**. Prüfe die Standard-Zahlungsart, bevor du eine alte entfernst, damit wiederkehrende Zahlungen weiterlaufen können.
+  </Accordion>
+  <Accordion title="Was mache ich bei einer ausstehenden oder fehlgeschlagenen Zahlung?">
+    Prüfe den aktiven Workspace und suche den Vorgang unter **Abrechnung → Verlauf**. Wenn **Zahlungsvorgang öffnen** angeboten wird, setze die bestehende Zahlung fort. Wenn bereits eine Abbuchung sichtbar ist oder das Problem bleibt, melde dem Support das Datum und den angezeigten Status.
+  </Accordion>
+  <Accordion title="Warum hat sich mein KI-Guthaben noch nicht geändert?">
+    Prüfe Workspace und Zahlungsstatus, bevor du eine weitere Zahlung startest. Unter [KI-Guthaben verwalten](/de/billing/ai-credits) findest du die Optionen zum Aufladen.
+  </Accordion>
   <Accordion title="Wie funktioniert die Self-Hosting-Lizenzierung?">
     Geschäftliches Self-Hosting in Produktion benötigt eine separate bezahlte Lizenz pro Installation. Eine Lizenz erlaubt eine aktive Runtime und ein nicht laufendes Cold Backup. Sie erlaubt keine Active-Active-Replikate.
 
@@ -21,3 +31,7 @@ Diese Seite ist in der deutschen Navigation angelegt, damit der Sprachwechsel vo
     Die oben beschriebenen Workspace-Pläne ersetzen keine Self-Host-Installationslizenz. Kontaktiere [Pharen](https://pharen.de/en/contact) für den Kauf oder eine freigegebene Evaluation.
   </Accordion>
 </AccordionGroup>
+
+Den Verbrauch nach Modell oder Bereich findest du unter [KI-Verbrauch prüfen](/de/admin/budget-controls) und die verfügbaren Modelle unter [KI-Modelle verwalten](/de/admin/ai-model-policies).
+
+Wenn du bei einer Abrechnung festhängst, [kontaktiere den Support](/de/help/contact-support) mit dem Workspace-Namen und dem Datum der Zahlung oder Rechnung.

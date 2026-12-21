@@ -1,9 +1,23 @@
 ---
-title: "Build your first app in Pharen Studio"
-sidebarTitle: "Getting Started"
-description: "Step-by-step guide to creating your first Pharen Studio app, from picking a data source to publishing an interface for your team to use."
+title: "Create your first app in Studio"
+sidebarTitle: "First app"
+description: "Build a small support request app and check its draft with sample data."
 ---
 
-<Note>
-  Placeholder — content coming soon.
-</Note>
+Start with a small task for your first app. In this example, you build a view for two fictional support requests. You need access to **Space**, permission to create apps in the active team, and an available AI model.
+
+<Steps>
+  <Step title="Start an app draft">
+    Open **Space → Create → App**. Select an available model. If you start with a template, check the settings it includes.
+  </Step>
+  <Step title="Describe the task in chat">
+    Write “Create an internal support request view with Title and Status columns. Use the sample records Demo access with status Open and Test account with status Done. Add a status filter.”
+  </Step>
+  <Step title="Check the preview">
+    Wait for the **Preview** to be ready. Open the filter and check that “Open” shows the “Demo access” record. If something is missing, ask for a specific change and test the updated view.
+  </Step>
+</Steps>
+
+If creation pauses, read the status in the Studio workspace. If a model is missing, check the [AI model policies](/admin/ai-model-policies). If a source is missing, check sharing and the team. Connect a real list once you have confirmed how the app will use it and who needs access.
+
+Next, [publish the app and check access](/studio/publishing).

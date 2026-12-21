@@ -1,143 +1,50 @@
 ---
-title: "Pharen Hub REST API reference: base URL and authentication"
+title: "Get started with the Pharen Hub REST API"
 sidebarTitle: "Introduction"
-description: "Get started with the Pharen Hub REST API: base URL, Bearer token authentication, scopes, rate limits, and the interactive Mintlify playground."
+description: "Find the Pharen REST API base URL, request format, and entry points for API keys and MCP."
 ---
 
-The Pharen REST API lets trusted backend services, sync jobs, and internal tools work with your Pharen Hub workspace. The API reference uses Mintlify's interactive playground, so you can inspect request parameters, generate code examples, and try scoped API-key calls from the docs.
+The Pharen REST API connects backend services, sync jobs, and internal tools to your workspace. Start with a read-only request and use the endpoint reference to check parameters and permissions for each operation.
 
 ## Base URL
 
-All API requests are made to the following base URL:
-
-```bash
-https://pharen.app/api
-```
-
-Every endpoint in this reference is relative to this base. For example, the full URL for listing calendar events is `https://pharen.app/api/calendar/events/`.
-
-Each endpoint page has a **Try it** panel. Set **Authorization** to your Bearer token, then use the **baseUrl** field in the request URL bar to choose the server you want to test.
-
-For local testing, replace the default `https://pharen.app` value with `http://localhost:8000`. Include `http://` or `https://` so the playground can build a valid URL. Playground requests are sent directly from your browser, so your local backend must be running and allow requests from the docs site.
+Pharen Cloud API paths start at `https://pharen.app/api`. For example, the full URL for listing saved lists is `https://pharen.app/api/lists/`. Use your organization's Pharen origin when it runs a separate instance.
 
 ## Authentication
 
-Create a scoped API key in **Settings -> API Keys**, then send it as a Bearer token:
+Send an API key as a Bearer token in the `Authorization` header. The key's scopes, access target, and creator's permissions determine which operations it can perform.
 
-```bash
-Authorization: Bearer phk_...
-```
-
-If your client cannot set an `Authorization` header, send the same key through `X-API-Key`.
+## Make your first request
 
 <CardGroup cols={2}>
-  <Card title="Create and scope keys" icon="key" href="/api-reference/api-keys">
-    Learn how API key scopes, team targets, expiration, and rotation work.
+  <Card title="Make your first request" icon="terminal" href="/api-reference/authentication">
+    Create a read-only key, read the lists in one team, and troubleshoot access errors.
   </Card>
-  <Card title="List calendar events" icon="calendar" href="/api-reference/calendar/list-events">
-    Try a read-only API-key request in the interactive playground.
+  <Card title="Manage API keys" icon="key" href="/api-reference/api-keys">
+    Choose scopes and access targets, and rotate or revoke keys.
+  </Card>
+  <Card title="Explore a read-only endpoint" icon="list" href="/api-reference/lists/list-lists">
+    View the parameters and response format for listing saved lists.
+  </Card>
+  <Card title="Connect a client via Pharen MCP" icon="plug" href="/api-reference/mcp">
+    Give an external AI client scoped access to Pharen actions.
   </Card>
 </CardGroup>
 
 ## Request format
 
-The API accepts JSON-encoded request bodies. For any request that includes a body (`POST`, `PUT`), you must set the `Content-Type` header to `application/json`.
-
-```bash
-Content-Type: application/json
-```
-
-All path and query parameters should be URL-encoded where applicable.
+For a JSON request body, set `Content-Type: application/json`. Check the endpoint page for supported query parameters.
 
 ## Response format
 
-Every response from the API is JSON-encoded. Successful responses return the requested resource object or a list of resource objects. The `Content-Type` of all responses is `application/json`.
-
-A typical single-resource response looks like this:
-
-```json
-{
-    "id": "2de9d72d-9077-4cb6-9836-5fc821cf1b71",
-    "title": "Quarterly planning",
-    "starts_at": "2026-07-03T09:00:00Z",
-    "ends_at": "2026-07-03T10:00:00Z"
-  }
-```
-
-List responses return an array of resource objects alongside pagination metadata:
-
-```json
-{
-  "data": [...],
-  "total": 42,
-  "page": 1,
-  "per_page": 20
-}
-```
+Check the endpoint page for the response shape. For example, the lists endpoint returns records in `results` and pagination fields including `count`, `next`, and `previous`.
 
 ## HTTP status codes
 
-The API uses standard HTTP status codes to communicate the outcome of every request.
+The endpoint reference lists its expected status codes. If a request fails with `401`, `403`, or `404`, follow the [authentication and access checks](/api-reference/authentication#authentication-errors).
 
-| Code | Meaning |
-|------|---------|
-| `200 OK` | The request succeeded and the response body contains the result. |
-| `201 Created` | A new resource was created successfully. The response body contains the new resource. |
-| `204 No Content` | The request succeeded and there is no response body (e.g., after a deletion). |
-| `400 Bad Request` | The request was malformed or missing required parameters. Check the error message for details. |
-| `401 Unauthorized` | The request did not include valid authentication credentials. |
-| `403 Forbidden` | Your API key is valid but does not have permission to perform this action. |
-| `404 Not Found` | The requested resource does not exist or has been deleted. |
-| `422 Unprocessable Entity` | The request was well-formed but contained semantic validation errors. |
-| `500 Internal Server Error` | Something went wrong on Pharen's servers. If this persists, contact support. |
+## Try a request in the reference
 
-## Error objects
+Open the endpoint page and choose **Try it**. Enter the Bearer token in **Authorization** and fill in the parameters documented on that page. For a read-only test, open [List saved lists](/api-reference/lists/list-lists) and set `team_id` to the target team's UUID.
 
-When a request fails (4xx or 5xx), the response body contains a structured error object to help you diagnose the problem:
-
-```json
-{
-  "error": {
-    "code": "validation_error",
-    "message": "The 'title' field is required.",
-    "details": {
-      "field": "title"
-    }
-  }
-}
-```
-
-| Field | Description |
-|-------|-------------|
-| `error.code` | A machine-readable string identifying the error type. |
-| `error.message` | A human-readable explanation of what went wrong. |
-| `error.details` | An optional object with additional context, such as which field failed validation. |
-
-## Rate limiting
-
-To ensure fair usage and platform stability, the API enforces rate limits on all endpoints. By default, your API key is limited to **1,000 requests per minute**.
-
-When you exceed the rate limit, the API returns a `429 Too Many Requests` response. The response includes the following headers to help you manage your request cadence:
-
-| Header | Description |
-|--------|-------------|
-| `X-RateLimit-Limit` | The maximum number of requests allowed per minute. |
-| `X-RateLimit-Remaining` | The number of requests remaining in the current window. |
-| `X-RateLimit-Reset` | The Unix timestamp at which the current window resets. |
-
-<Warning>
-  Implement exponential backoff in your integration when you receive `429` responses. Continuing to send requests at a high rate after being rate-limited may result in temporary suspension of your API key.
-</Warning>
-
-## Make your first request
-
-Here's a minimal example that authenticates and retrieves calendar events:
-
-```bash
-curl https://pharen.app/api/calendar/events/ \
-  --request GET \
-  --header "Authorization: Bearer YOUR_API_KEY" \
-  --header "Content-Type: application/json"
-```
-
-Replace `YOUR_API_KEY` with the key you generate in the [Pharen Hub dashboard](https://pharen.app/settings/api). See [Authentication](/api-reference/authentication) and [API keys](/api-reference/api-keys) for the full setup flow.
+The `baseUrl` field takes the origin, including `http://` or `https://`, such as `https://pharen.app`. The reference appends the full path beginning with `/api/`. For [local development](/general/local-setup), use `http://localhost:8000` if your backend is running there and accepts requests from the docs site.

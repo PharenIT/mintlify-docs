@@ -1,0 +1,24 @@
+---
+title: "Set up agent automations and inspect runs"
+sidebarTitle: "Automations and history"
+description: "Start an agent when an event occurs and review the result in its history."
+keywords: ["agent not running", "agent run failed", "agent automation", "mail trigger"]
+---
+
+Set up an automation when an agent should start on a specific event. You need a saved agent in the active team and access to the workflow and the event source.
+
+<Steps>
+  <Step title="Choose an event and task">
+    Open the agent and choose **Automations → Add event**. For a test, choose a new record in the “Support requests” list. Ask the agent to summarize the record title.
+  </Step>
+  <Step title="Finish setting up the workflow">
+    Select **Continue setup**. In Workflows, check the trigger, list, and filters. If you choose an email event for the agent, connect the required account in Pharen Mail first and select the right mailbox. Review the workflow before publishing.
+  </Step>
+  <Step title="Test the event and inspect the run">
+    Add a matching test record such as “Demo access.” Open **History** on the agent and inspect the corresponding run. In the workflow's **Runs** tab, you can also check whether the trigger and agent step were reached.
+  </Step>
+</Steps>
+
+## If no run appears
+
+Check the automation status and the workflow trigger first. A setup notice indicates a step is still pending. If the workflow is live, verify the source, team, filters, and account connection. If a run exists and failed, open its execution details to find the first failed step. [Inspect workflow runs and errors](/workflows/runs)
